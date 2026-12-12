@@ -6,5 +6,5 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   server: { host: '::', port: 8080 },
   plugins: [react(), tailwindcss()],
-  resolve: { alias: { '@': path.resolve(__dirname, './src') } },
+  resolve: { alias: { '@': path.resolve(import.meta.dirname, './src') } },
 })
