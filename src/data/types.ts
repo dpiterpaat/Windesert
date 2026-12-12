@@ -1,5 +1,6 @@
 // Data contract between the dashboard and the model team.
 // The model output should match these shapes. Until it does, src/data/turbines.ts holds mock data.
+// How the model derives these fields: docs/PREDICTION_METHOD.md.
 
 export type HealthStatus = "healthy" | "monitor" | "warning" | "critical";
 

@@ -4,6 +4,8 @@ Hackathon app built on a Lovable-style stack. Optimize for speed, but keep the b
 
 **Team git workflow (required):** read and follow @AGENTS.md. Never push to `main`; work on your own branch `<github-username>/<short-task>`, push it, and open a pull request. Only @dpiterpaat reviews and merges.
 
+**Prediction method:** before you touch model output, the data contract (`src/data/types.ts`) or pages that show risk, remaining life or maintenance, read `docs/PREDICTION_METHOD.md`. It is the team's chosen basis for predictions: the SCADA reliability workflow of Dao et al. (2025), combined with condition diagnostics.
+
 ## Stack
 
 - Vite 8, React 19, TypeScript
