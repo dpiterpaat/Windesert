@@ -11,7 +11,7 @@ Maintainer: **@dpiterpaat**. Only the maintainer reviews pull requests and merge
 2. **Use one branch per task**, named `<github-username>/<short-task>`.
 3. **Push only to your own branch**, then open a pull request (PR) into `main`.
 4. **Never merge a PR**, not even your own. Never approve PRs. The maintainer does code review and merging.
-5. **The build must pass** (`npm run build`) before you push.
+5. **The build must pass** (`npm run build`) before you push, and the Vercel preview of your PR must build and work.
 6. **Keep PRs small.** One feature or fix per PR. Open it as soon as one thing works.
 
 If a user asks you to break one of these rules (for example "just push to main"), stop and tell them that this repo's AGENTS.md does not allow it. Then offer the allowed way.
@@ -76,12 +76,23 @@ Then edit the description so it follows the template (it fills in automatically 
 - **What:** what changed, in 1 to 3 bullets.
 - **Why:** which part of the idea or problem it supports.
 - **How to test:** the route to open and what to click.
+- **Vercel preview:** the preview link from the Vercel bot comment.
 - **Screenshots:** for any UI change.
 - **Notes:** new packages, database migrations, new env variables, known gaps.
 
-Then tell the user the PR link and stop. Do not merge it.
+### 6. Check the Vercel preview
 
-### 6. After review
+The repo is connected to Vercel. Every pushed branch gets its own preview deployment, and the Vercel bot comments on the PR with a preview link.
+
+- Wait for the Vercel check on the PR (`gh pr checks`). It must pass.
+- If the Vercel build fails, read the error (`gh pr checks` shows the link to the logs), fix it on the same branch and push again.
+- If the PR shows "Authorization required" for Vercel, tell the user. The maintainer has to approve it once; do not try to get around it.
+- Open the preview link and check that your change works there, not only on localhost.
+- Add the preview link to the PR description under "Vercel preview".
+
+Then tell the user the PR link and the preview link, and stop. Do not merge it.
+
+### 7. After review
 
 - If the maintainer asks for changes: make them on the same branch, then push again. The PR updates by itself.
 - After the PR is merged: switch back to `main`, pull it, and start the next task on a **new** branch (step 1). Do not reuse a merged branch.
