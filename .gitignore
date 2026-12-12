@@ -25,3 +25,8 @@ dist-ssr
 
 .env
 .env.local
+
+# Model pipeline
+data/
+model/.venv/
+__pycache__/

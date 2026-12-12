@@ -1,0 +1,125 @@
+{
+ "frozen_at": "2026-12-12 16:31 CET",
+ "model": "LightGBM",
+ "tuned_on": "CARE farm A only",
+ "rule": {
+  "alert": {
+   "sigma": 2.0,
+   "rows": 36
+  },
+  "alarm": {
+   "sigma": 3.0,
+   "rows": 144
+  },
+  "release": {
+   "sigma": 1.0,
+   "rows": 144
+  },
+  "smooth_rows": 6,
+  "abs_margin_c": 5.0,
+  "abs_rows": 6,
+  "valid_status": [
+   0,
+   1,
+   2
+  ],
+  "train_status": [
+   0,
+   2
+  ],
+  "sigma_from": "last 20% of train rows (held out from the fit)"
+ },
+ "farm_maps": {
+  "A": {
+   "inputs": {
+    "ambient": "sensor_0_avg",
+    "wind": "wind_speed_3_avg",
+    "power": "power_30_avg",
+    "rpm": "sensor_52_avg"
+   },
+   "targets": {
+    "sensor_11_avg": [
+     "Gearbox bearing (HSS) temperature",
+     "temp",
+     "Gearbox bearing"
+    ],
+    "sensor_12_avg": [
+     "Gear oil temperature",
+     "temp",
+     "Gear oil"
+    ],
+    "sensor_13_avg": [
+     "Generator bearing (DE) temperature",
+     "temp",
+     "Generator bearing"
+    ],
+    "sensor_14_avg": [
+     "Generator bearing (NDE) temperature",
+     "temp",
+     "Generator bearing"
+    ]
+   }
+  },
+  "B": {
+   "inputs": {
+    "ambient": "sensor_8_avg",
+    "wind": "wind_speed_61_avg",
+    "power": "power_62_avg",
+    "rpm": "sensor_25_avg"
+   },
+   "targets": {
+    "sensor_34_avg": [
+     "Gearbox bearing 1 temperature",
+     "temp",
+     "Gearbox bearing"
+    ],
+    "sensor_35_avg": [
+     "Gearbox bearing 2 temperature",
+     "temp",
+     "Gearbox bearing"
+    ],
+    "sensor_36_avg": [
+     "Gearbox bearing 3 temperature",
+     "temp",
+     "Gearbox bearing"
+    ],
+    "sensor_37_avg": [
+     "Gearbox bearing 4 temperature",
+     "temp",
+     "Gearbox bearing"
+    ],
+    "sensor_38_avg": [
+     "Gear oil inlet temperature",
+     "temp",
+     "Gear oil"
+    ],
+    "sensor_39_avg": [
+     "Gear oil tank temperature",
+     "temp",
+     "Gear oil"
+    ],
+    "sensor_51_avg": [
+     "Rotor bearing 1 temperature",
+     "temp",
+     "Main/rotor bearing"
+    ],
+    "sensor_52_avg": [
+     "Rotor bearing 2 temperature",
+     "temp",
+     "Main/rotor bearing"
+    ],
+    "sensor_32_avg": [
+     "Generator bearing 1 temperature",
+     "temp",
+     "Generator bearing"
+    ],
+    "sensor_33_avg": [
+     "Generator bearing 2 temperature",
+     "temp",
+     "Generator bearing"
+    ]
+   }
+  }
+ },
+ "tuning_note": "Farm A tuning run (LightGBM, default rule from handoff 0.13): 0 of 4 failures caught at alert or alarm level; 6 of 10 normal periods raised an alert, 0 an alarm; 0 of 7 contrast events alarmed. The gearbox fault windows (A51, A72, A10) contain only downtime/service rows (status 3/4), so nothing can be evaluated there. Generator bearing windows (A0, A40) peak at 4-5 sigma, no higher than normal periods (2-9 sigma). No setting separated faults from normals, so the default rule is frozen unchanged rather than fitted to noise. Frozen before farm B or C was run."
+}
