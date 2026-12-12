@@ -294,7 +294,10 @@ def run_farm(farm: str) -> dict:
     SERIES_DIR.mkdir(parents=True, exist_ok=True)
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     summaries = []
-    for _, ev in events.sort_values("event_id").iterrows():
+    # Blind-test faults and same-turbine normals first, so partial runs are useful.
+    first = set(ev_cfg.get("blind_faults", [])) | {36, 41, 54, 88, 16, 18} if farm == "C" else set()
+    events = events.assign(_order=~events["event_id"].isin(first)).sort_values(["_order", "event_id"])
+    for _, ev in events.iterrows():
         t0 = time.time()
         summary, series = run_event(farm, ev)
         summaries.append(summary)
@@ -304,6 +307,11 @@ def run_farm(farm: str) -> dict:
               f"alert={'-' if not a else a['time'][:16] + ' ' + a['component']:40s} "
               f"alarm={'-' if not summary['first_alarm'] else summary['first_alarm']['time'][:16]} "
               f"({time.time() - t0:.0f}s)", flush=True)
+        write_result(farm, cfg, summaries)
+    return write_result(farm, cfg, summaries)
+
+
+def write_result(farm: str, cfg: dict, summaries: list[dict]) -> dict:
     result = {
         "farm": farm,
         "role": "tuning" if farm == "A" else "blind test",

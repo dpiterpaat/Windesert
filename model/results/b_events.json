@@ -1,0 +1,1634 @@
+{
+ "farm": "B",
+ "role": "blind test",
+ "generated_at": "2026-12-12T16:41:18+00:00",
+ "config_frozen": true,
+ "score": {
+  "alert": {
+   "faults_caught": 3,
+   "faults_total": 3,
+   "mean_lead_days": 42.8,
+   "caught_before_event_start": 0,
+   "false_alarms": 5,
+   "normal_periods": 9,
+   "contrast_alarmed": 2,
+   "contrast_total": 3,
+   "faults": [
+    {
+     "events": [
+      53
+     ],
+     "caught": true,
+     "lead_days_before_event_end": 34.44,
+     "before_event_start": false,
+     "component": "main bearing"
+    },
+    {
+     "events": [
+      27
+     ],
+     "caught": true,
+     "lead_days_before_event_end": 39.07,
+     "before_event_start": false,
+     "component": "generator bearing"
+    },
+    {
+     "events": [
+      77
+     ],
+     "caught": true,
+     "lead_days_before_event_end": 54.95,
+     "before_event_start": false,
+     "component": "generator bearing"
+    }
+   ],
+   "normals": [
+    {
+     "event": 2,
+     "false_alarm": true
+    },
+    {
+     "event": 21,
+     "false_alarm": false
+    },
+    {
+     "event": 23,
+     "false_alarm": true
+    },
+    {
+     "event": 52,
+     "false_alarm": true
+    },
+    {
+     "event": 74,
+     "false_alarm": false
+    },
+    {
+     "event": 82,
+     "false_alarm": false
+    },
+    {
+     "event": 83,
+     "false_alarm": true
+    },
+    {
+     "event": 86,
+     "false_alarm": false
+    },
+    {
+     "event": 87,
+     "false_alarm": true
+    }
+   ],
+   "contrast": [
+    {
+     "event": 7,
+     "alarmed": true
+    },
+    {
+     "event": 19,
+     "alarmed": true
+    },
+    {
+     "event": 34,
+     "alarmed": false
+    }
+   ]
+  },
+  "alarm": {
+   "faults_caught": 1,
+   "faults_total": 3,
+   "mean_lead_days": 34.8,
+   "caught_before_event_start": 0,
+   "false_alarms": 2,
+   "normal_periods": 9,
+   "contrast_alarmed": 0,
+   "contrast_total": 3,
+   "faults": [
+    {
+     "events": [
+      53
+     ],
+     "caught": false,
+     "lead_days_before_event_end": null,
+     "before_event_start": null,
+     "component": null
+    },
+    {
+     "events": [
+      27
+     ],
+     "caught": true,
+     "lead_days_before_event_end": 34.78,
+     "before_event_start": false,
+     "component": "generator bearing"
+    },
+    {
+     "events": [
+      77
+     ],
+     "caught": false,
+     "lead_days_before_event_end": null,
+     "before_event_start": null,
+     "component": null
+    }
+   ],
+   "normals": [
+    {
+     "event": 2,
+     "false_alarm": false
+    },
+    {
+     "event": 21,
+     "false_alarm": false
+    },
+    {
+     "event": 23,
+     "false_alarm": false
+    },
+    {
+     "event": 52,
+     "false_alarm": false
+    },
+    {
+     "event": 74,
+     "false_alarm": false
+    },
+    {
+     "event": 82,
+     "false_alarm": false
+    },
+    {
+     "event": 83,
+     "false_alarm": true
+    },
+    {
+     "event": 86,
+     "false_alarm": false
+    },
+    {
+     "event": 87,
+     "false_alarm": true
+    }
+   ],
+   "contrast": [
+    {
+     "event": 7,
+     "alarmed": false
+    },
+    {
+     "event": 19,
+     "alarmed": false
+    },
+    {
+     "event": 34,
+     "alarmed": false
+    }
+   ]
+  }
+ },
+ "events": [
+  {
+   "id": "b-13-2",
+   "farm": "B",
+   "asset_id": 13,
+   "event_id": 2,
+   "event_label": "normal",
+   "event_description": null,
+   "event_start": "2023-08-09T19:20:00",
+   "event_end": "2023-08-23T04:20:00",
+   "data_start": "2022-08-08T19:20:00",
+   "data_end": "2023-08-24T04:20:00",
+   "prediction_start": "2023-08-08T19:20:00",
+   "prediction_days": 15.4,
+   "targets_modelled": [
+    "gearbox_bearing_1",
+    "gearbox_bearing_2",
+    "gearbox_bearing_3",
+    "gearbox_bearing_4",
+    "gear_oil_inlet",
+    "gear_oil_tank",
+    "rotor_bearing_1",
+    "rotor_bearing_2",
+    "generator_bearing_1",
+    "generator_bearing_2"
+   ],
+   "targets_skipped": [],
+   "first_alert": {
+    "time": "2023-08-10T20:30:00",
+    "sensors": [
+     "generator_bearing_1"
+    ],
+    "component": "generator bearing",
+    "lead_days_before_event_end": 12.33,
+    "before_event_start": false,
+    "within_event_window": true
+   },
+   "first_alarm": null,
+   "alert_days": 12.78,
+   "alarm_days": 0.0,
+   "level_at_end": 1,
+   "peak_residual": {
+    "sensor": "generator_bearing_1",
+    "column": "sensor_32_avg",
+    "value": 46.58,
+    "unit": "C"
+   },
+   "model_fit": {
+    "gearbox_bearing_1": {
+     "sigma": 3.269,
+     "n_fit": 35908,
+     "n_val": 8977
+    },
+    "gearbox_bearing_2": {
+     "sigma": 3.262,
+     "n_fit": 35908,
+     "n_val": 8977
+    },
+    "gearbox_bearing_3": {
+     "sigma": 3.439,
+     "n_fit": 35908,
+     "n_val": 8977
+    },
+    "gearbox_bearing_4": {
+     "sigma": 3.061,
+     "n_fit": 35908,
+     "n_val": 8977
+    },
+    "gear_oil_inlet": {
+     "sigma": 3.708,
+     "n_fit": 35908,
+     "n_val": 8977
+    },
+    "gear_oil_tank": {
+     "sigma": 3.188,
+     "n_fit": 35908,
+     "n_val": 8977
+    },
+    "rotor_bearing_1": {
+     "sigma": 4.559,
+     "n_fit": 35908,
+     "n_val": 8977
+    },
+    "rotor_bearing_2": {
+     "sigma": 5.254,
+     "n_fit": 35908,
+     "n_val": 8977
+    },
+    "generator_bearing_1": {
+     "sigma": 9.799,
+     "n_fit": 35908,
+     "n_val": 8977
+    },
+    "generator_bearing_2": {
+     "sigma": 6.196,
+     "n_fit": 35908,
+     "n_val": 8977
+    }
+   }
+  },
+  {
+   "id": "b-13-7",
+   "farm": "B",
+   "asset_id": 13,
+   "event_id": 7,
+   "event_label": "anomaly",
+   "event_description": "high temperature in transformer cell",
+   "event_start": "2023-07-01T00:00:00",
+   "event_end": "2023-08-01T00:00:00",
+   "data_start": "2022-06-30T00:00:00",
+   "data_end": "2023-08-06T00:00:00",
+   "prediction_start": "2023-06-30T00:00:00",
+   "prediction_days": 37.0,
+   "targets_modelled": [
+    "gearbox_bearing_1",
+    "gearbox_bearing_2",
+    "gearbox_bearing_3",
+    "gearbox_bearing_4",
+    "gear_oil_inlet",
+    "gear_oil_tank",
+    "rotor_bearing_1",
+    "rotor_bearing_2",
+    "generator_bearing_1",
+    "generator_bearing_2"
+   ],
+   "targets_skipped": [],
+   "first_alert": {
+    "time": "2023-07-20T07:00:00",
+    "sensors": [
+     "rotor_bearing_1"
+    ],
+    "component": "main bearing",
+    "lead_days_before_event_end": 11.71,
+    "before_event_start": false,
+    "within_event_window": true
+   },
+   "first_alarm": null,
+   "alert_days": 16.72,
+   "alarm_days": 0.0,
+   "level_at_end": 1,
+   "peak_residual": {
+    "sensor": "rotor_bearing_1",
+    "column": "sensor_51_avg",
+    "value": 12.54,
+    "unit": "C"
+   },
+   "model_fit": {
+    "gearbox_bearing_1": {
+     "sigma": 3.091,
+     "n_fit": 39388,
+     "n_val": 9848
+    },
+    "gearbox_bearing_2": {
+     "sigma": 3.059,
+     "n_fit": 39388,
+     "n_val": 9848
+    },
+    "gearbox_bearing_3": {
+     "sigma": 3.234,
+     "n_fit": 39388,
+     "n_val": 9848
+    },
+    "gearbox_bearing_4": {
+     "sigma": 2.881,
+     "n_fit": 39388,
+     "n_val": 9848
+    },
+    "gear_oil_inlet": {
+     "sigma": 3.547,
+     "n_fit": 39388,
+     "n_val": 9848
+    },
+    "gear_oil_tank": {
+     "sigma": 3.006,
+     "n_fit": 39388,
+     "n_val": 9848
+    },
+    "rotor_bearing_1": {
+     "sigma": 4.401,
+     "n_fit": 39388,
+     "n_val": 9848
+    },
+    "rotor_bearing_2": {
+     "sigma": 5.411,
+     "n_fit": 39388,
+     "n_val": 9848
+    },
+    "generator_bearing_1": {
+     "sigma": 9.97,
+     "n_fit": 39388,
+     "n_val": 9848
+    },
+    "generator_bearing_2": {
+     "sigma": 5.997,
+     "n_fit": 39388,
+     "n_val": 9848
+    }
+   }
+  },
+  {
+   "id": "b-11-19",
+   "farm": "B",
+   "asset_id": 11,
+   "event_id": 19,
+   "event_label": "anomaly",
+   "event_description": "high temperature in transformer cell",
+   "event_start": "2023-02-03T00:00:00",
+   "event_end": "2023-02-23T00:00:00",
+   "data_start": "2022-02-02T00:00:00",
+   "data_end": "2023-02-28T00:00:00",
+   "prediction_start": "2023-02-02T00:00:00",
+   "prediction_days": 26.0,
+   "targets_modelled": [
+    "gearbox_bearing_1",
+    "gearbox_bearing_2",
+    "gearbox_bearing_3",
+    "gearbox_bearing_4",
+    "gear_oil_inlet",
+    "gear_oil_tank",
+    "rotor_bearing_1",
+    "rotor_bearing_2",
+    "generator_bearing_1",
+    "generator_bearing_2"
+   ],
+   "targets_skipped": [],
+   "first_alert": {
+    "time": "2023-02-12T17:10:00",
+    "sensors": [
+     "generator_bearing_1"
+    ],
+    "component": "generator bearing",
+    "lead_days_before_event_end": 10.28,
+    "before_event_start": false,
+    "within_event_window": true
+   },
+   "first_alarm": null,
+   "alert_days": 7.38,
+   "alarm_days": 0.0,
+   "level_at_end": 1,
+   "peak_residual": {
+    "sensor": "generator_bearing_1",
+    "column": "sensor_32_avg",
+    "value": 68.16,
+    "unit": "C"
+   },
+   "model_fit": {
+    "gearbox_bearing_1": {
+     "sigma": 1.153,
+     "n_fit": 38360,
+     "n_val": 9591
+    },
+    "gearbox_bearing_2": {
+     "sigma": 1.201,
+     "n_fit": 38360,
+     "n_val": 9591
+    },
+    "gearbox_bearing_3": {
+     "sigma": 1.078,
+     "n_fit": 38360,
+     "n_val": 9591
+    },
+    "gearbox_bearing_4": {
+     "sigma": 1.125,
+     "n_fit": 38360,
+     "n_val": 9591
+    },
+    "gear_oil_inlet": {
+     "sigma": 2.454,
+     "n_fit": 38360,
+     "n_val": 9591
+    },
+    "gear_oil_tank": {
+     "sigma": 1.306,
+     "n_fit": 38360,
+     "n_val": 9591
+    },
+    "rotor_bearing_1": {
+     "sigma": 4.179,
+     "n_fit": 38360,
+     "n_val": 9591
+    },
+    "rotor_bearing_2": {
+     "sigma": 4.385,
+     "n_fit": 38360,
+     "n_val": 9591
+    },
+    "generator_bearing_1": {
+     "sigma": 10.36,
+     "n_fit": 38360,
+     "n_val": 9591
+    },
+    "generator_bearing_2": {
+     "sigma": 5.828,
+     "n_fit": 38360,
+     "n_val": 9591
+    }
+   }
+  },
+  {
+   "id": "b-0-21",
+   "farm": "B",
+   "asset_id": 0,
+   "event_id": 21,
+   "event_label": "normal",
+   "event_description": null,
+   "event_start": "2023-09-22T20:10:00",
+   "event_end": "2023-10-01T20:10:00",
+   "data_start": "2022-09-22T20:10:00",
+   "data_end": "2023-10-01T20:10:00",
+   "prediction_start": "2023-09-22T20:10:00",
+   "prediction_days": 9.0,
+   "targets_modelled": [
+    "gearbox_bearing_1",
+    "gearbox_bearing_2",
+    "gearbox_bearing_3",
+    "gearbox_bearing_4",
+    "gear_oil_inlet",
+    "gear_oil_tank",
+    "rotor_bearing_1",
+    "rotor_bearing_2",
+    "generator_bearing_1",
+    "generator_bearing_2"
+   ],
+   "targets_skipped": [],
+   "first_alert": null,
+   "first_alarm": null,
+   "alert_days": 0.0,
+   "alarm_days": 0.0,
+   "level_at_end": 0,
+   "peak_residual": null,
+   "model_fit": {
+    "gearbox_bearing_1": {
+     "sigma": 1.675,
+     "n_fit": 38397,
+     "n_val": 9600
+    },
+    "gearbox_bearing_2": {
+     "sigma": 1.703,
+     "n_fit": 38397,
+     "n_val": 9600
+    },
+    "gearbox_bearing_3": {
+     "sigma": 1.569,
+     "n_fit": 38397,
+     "n_val": 9600
+    },
+    "gearbox_bearing_4": {
+     "sigma": 1.617,
+     "n_fit": 38397,
+     "n_val": 9600
+    },
+    "gear_oil_inlet": {
+     "sigma": 3.079,
+     "n_fit": 38397,
+     "n_val": 9600
+    },
+    "gear_oil_tank": {
+     "sigma": 1.774,
+     "n_fit": 38397,
+     "n_val": 9600
+    },
+    "rotor_bearing_1": {
+     "sigma": 3.836,
+     "n_fit": 38397,
+     "n_val": 9600
+    },
+    "rotor_bearing_2": {
+     "sigma": 4.481,
+     "n_fit": 38397,
+     "n_val": 9600
+    },
+    "generator_bearing_1": {
+     "sigma": 7.502,
+     "n_fit": 38397,
+     "n_val": 9600
+    },
+    "generator_bearing_2": {
+     "sigma": 3.703,
+     "n_fit": 38397,
+     "n_val": 9600
+    }
+   }
+  },
+  {
+   "id": "b-6-23",
+   "farm": "B",
+   "asset_id": 6,
+   "event_id": 23,
+   "event_label": "normal",
+   "event_description": null,
+   "event_start": "2023-09-17T17:30:00",
+   "event_end": "2023-09-27T11:50:00",
+   "data_start": "2022-09-17T17:30:00",
+   "data_end": "2023-10-01T11:50:00",
+   "prediction_start": "2023-09-17T17:30:00",
+   "prediction_days": 13.8,
+   "targets_modelled": [
+    "gearbox_bearing_1",
+    "gearbox_bearing_2",
+    "gearbox_bearing_3",
+    "gearbox_bearing_4",
+    "gear_oil_inlet",
+    "gear_oil_tank",
+    "rotor_bearing_1",
+    "rotor_bearing_2",
+    "generator_bearing_1",
+    "generator_bearing_2"
+   ],
+   "targets_skipped": [],
+   "first_alert": {
+    "time": "2023-09-24T01:50:00",
+    "sensors": [
+     "generator_bearing_1"
+    ],
+    "component": "generator bearing",
+    "lead_days_before_event_end": 3.42,
+    "before_event_start": false,
+    "within_event_window": true
+   },
+   "first_alarm": null,
+   "alert_days": 2.02,
+   "alarm_days": 0.0,
+   "level_at_end": 0,
+   "peak_residual": {
+    "sensor": "generator_bearing_1",
+    "column": "sensor_32_avg",
+    "value": 60.74,
+    "unit": "C"
+   },
+   "model_fit": {
+    "gearbox_bearing_1": {
+     "sigma": 1.425,
+     "n_fit": 37317,
+     "n_val": 9330
+    },
+    "gearbox_bearing_2": {
+     "sigma": 1.478,
+     "n_fit": 37317,
+     "n_val": 9330
+    },
+    "gearbox_bearing_3": {
+     "sigma": 1.392,
+     "n_fit": 37317,
+     "n_val": 9330
+    },
+    "gearbox_bearing_4": {
+     "sigma": 1.426,
+     "n_fit": 37317,
+     "n_val": 9330
+    },
+    "gear_oil_inlet": {
+     "sigma": 2.667,
+     "n_fit": 37317,
+     "n_val": 9330
+    },
+    "gear_oil_tank": {
+     "sigma": 1.599,
+     "n_fit": 37317,
+     "n_val": 9330
+    },
+    "rotor_bearing_1": {
+     "sigma": 3.523,
+     "n_fit": 37317,
+     "n_val": 9330
+    },
+    "rotor_bearing_2": {
+     "sigma": 3.818,
+     "n_fit": 37317,
+     "n_val": 9330
+    },
+    "generator_bearing_1": {
+     "sigma": 7.775,
+     "n_fit": 37317,
+     "n_val": 9330
+    },
+    "generator_bearing_2": {
+     "sigma": 4.595,
+     "n_fit": 37317,
+     "n_val": 9330
+    }
+   }
+  },
+  {
+   "id": "b-7-27",
+   "farm": "B",
+   "asset_id": 7,
+   "event_id": 27,
+   "event_label": "anomaly",
+   "event_description": "Turbine is stopped due to a main bearing damage",
+   "event_start": "2023-09-01T00:00:00",
+   "event_end": "2023-11-01T00:00:00",
+   "data_start": "2022-08-30T00:00:00",
+   "data_end": "2023-11-07T00:00:00",
+   "prediction_start": "2023-08-30T00:00:00",
+   "prediction_days": 69.0,
+   "targets_modelled": [
+    "gearbox_bearing_1",
+    "gearbox_bearing_2",
+    "gearbox_bearing_3",
+    "gearbox_bearing_4",
+    "gear_oil_inlet",
+    "gear_oil_tank",
+    "rotor_bearing_1",
+    "rotor_bearing_2",
+    "generator_bearing_1",
+    "generator_bearing_2"
+   ],
+   "targets_skipped": [],
+   "first_alert": {
+    "time": "2023-09-22T22:20:00",
+    "sensors": [
+     "generator_bearing_2"
+    ],
+    "component": "generator bearing",
+    "lead_days_before_event_end": 39.07,
+    "before_event_start": false,
+    "within_event_window": true
+   },
+   "first_alarm": {
+    "time": "2023-09-27T05:20:00",
+    "sensors": [
+     "generator_bearing_1"
+    ],
+    "component": "generator bearing",
+    "lead_days_before_event_end": 34.78,
+    "before_event_start": false,
+    "within_event_window": true
+   },
+   "alert_days": 21.67,
+   "alarm_days": 1.32,
+   "level_at_end": 0,
+   "peak_residual": {
+    "sensor": "generator_bearing_1",
+    "column": "sensor_32_avg",
+    "value": 65.66,
+    "unit": "C"
+   },
+   "model_fit": {
+    "gearbox_bearing_1": {
+     "sigma": 1.527,
+     "n_fit": 38393,
+     "n_val": 9599
+    },
+    "gearbox_bearing_2": {
+     "sigma": 1.544,
+     "n_fit": 38393,
+     "n_val": 9599
+    },
+    "gearbox_bearing_3": {
+     "sigma": 1.469,
+     "n_fit": 38393,
+     "n_val": 9599
+    },
+    "gearbox_bearing_4": {
+     "sigma": 1.487,
+     "n_fit": 38393,
+     "n_val": 9599
+    },
+    "gear_oil_inlet": {
+     "sigma": 3.2,
+     "n_fit": 38393,
+     "n_val": 9599
+    },
+    "gear_oil_tank": {
+     "sigma": 1.662,
+     "n_fit": 38393,
+     "n_val": 9599
+    },
+    "rotor_bearing_1": {
+     "sigma": 4.03,
+     "n_fit": 38393,
+     "n_val": 9599
+    },
+    "rotor_bearing_2": {
+     "sigma": 3.731,
+     "n_fit": 38393,
+     "n_val": 9599
+    },
+    "generator_bearing_1": {
+     "sigma": 9.586,
+     "n_fit": 38393,
+     "n_val": 9599
+    },
+    "generator_bearing_2": {
+     "sigma": 4.657,
+     "n_fit": 38393,
+     "n_val": 9599
+    }
+   }
+  },
+  {
+   "id": "b-14-34",
+   "farm": "B",
+   "asset_id": 14,
+   "event_id": 34,
+   "event_label": "anomaly",
+   "event_description": "high temperature in transformer cell",
+   "event_start": "2023-08-24T00:00:00",
+   "event_end": "2023-09-15T00:00:00",
+   "data_start": "2022-08-24T00:00:00",
+   "data_end": "2023-09-21T00:00:00",
+   "prediction_start": "2023-08-24T00:00:00",
+   "prediction_days": 28.0,
+   "targets_modelled": [
+    "gearbox_bearing_1",
+    "gearbox_bearing_2",
+    "gearbox_bearing_3",
+    "gearbox_bearing_4",
+    "gear_oil_inlet",
+    "gear_oil_tank",
+    "rotor_bearing_1",
+    "rotor_bearing_2",
+    "generator_bearing_1",
+    "generator_bearing_2"
+   ],
+   "targets_skipped": [],
+   "first_alert": null,
+   "first_alarm": null,
+   "alert_days": 0.0,
+   "alarm_days": 0.0,
+   "level_at_end": 0,
+   "peak_residual": null,
+   "model_fit": {
+    "gearbox_bearing_1": {
+     "sigma": 1.777,
+     "n_fit": 35176,
+     "n_val": 8795
+    },
+    "gearbox_bearing_2": {
+     "sigma": 1.84,
+     "n_fit": 35176,
+     "n_val": 8795
+    },
+    "gearbox_bearing_3": {
+     "sigma": 1.767,
+     "n_fit": 35176,
+     "n_val": 8795
+    },
+    "gearbox_bearing_4": {
+     "sigma": 1.676,
+     "n_fit": 35176,
+     "n_val": 8795
+    },
+    "gear_oil_inlet": {
+     "sigma": 3.211,
+     "n_fit": 35176,
+     "n_val": 8795
+    },
+    "gear_oil_tank": {
+     "sigma": 1.845,
+     "n_fit": 35176,
+     "n_val": 8795
+    },
+    "rotor_bearing_1": {
+     "sigma": 3.484,
+     "n_fit": 35176,
+     "n_val": 8795
+    },
+    "rotor_bearing_2": {
+     "sigma": 3.75,
+     "n_fit": 35176,
+     "n_val": 8795
+    },
+    "generator_bearing_1": {
+     "sigma": 4.009,
+     "n_fit": 35176,
+     "n_val": 8795
+    },
+    "generator_bearing_2": {
+     "sigma": 5.451,
+     "n_fit": 35176,
+     "n_val": 8795
+    }
+   }
+  },
+  {
+   "id": "b-14-52",
+   "farm": "B",
+   "asset_id": 14,
+   "event_id": 52,
+   "event_label": "normal",
+   "event_description": null,
+   "event_start": "2023-07-14T00:00:00",
+   "event_end": "2023-07-28T00:00:00",
+   "data_start": "2022-07-13T00:00:00",
+   "data_end": "2023-08-01T00:00:00",
+   "prediction_start": "2023-07-13T00:00:00",
+   "prediction_days": 19.0,
+   "targets_modelled": [
+    "gearbox_bearing_1",
+    "gearbox_bearing_2",
+    "gearbox_bearing_3",
+    "gearbox_bearing_4",
+    "gear_oil_inlet",
+    "gear_oil_tank",
+    "rotor_bearing_1",
+    "rotor_bearing_2",
+    "generator_bearing_1",
+    "generator_bearing_2"
+   ],
+   "targets_skipped": [],
+   "first_alert": {
+    "time": "2023-07-20T07:50:00",
+    "sensors": [
+     "generator_bearing_1"
+    ],
+    "component": "generator bearing",
+    "lead_days_before_event_end": 7.67,
+    "before_event_start": false,
+    "within_event_window": true
+   },
+   "first_alarm": null,
+   "alert_days": 2.11,
+   "alarm_days": 0.0,
+   "level_at_end": 0,
+   "peak_residual": {
+    "sensor": "generator_bearing_1",
+    "column": "sensor_32_avg",
+    "value": 25.37,
+    "unit": "C"
+   },
+   "model_fit": {
+    "gearbox_bearing_1": {
+     "sigma": 2.066,
+     "n_fit": 35195,
+     "n_val": 8799
+    },
+    "gearbox_bearing_2": {
+     "sigma": 2.12,
+     "n_fit": 35195,
+     "n_val": 8799
+    },
+    "gearbox_bearing_3": {
+     "sigma": 2.054,
+     "n_fit": 35195,
+     "n_val": 8799
+    },
+    "gearbox_bearing_4": {
+     "sigma": 1.982,
+     "n_fit": 35195,
+     "n_val": 8799
+    },
+    "gear_oil_inlet": {
+     "sigma": 3.292,
+     "n_fit": 35195,
+     "n_val": 8799
+    },
+    "gear_oil_tank": {
+     "sigma": 2.086,
+     "n_fit": 35195,
+     "n_val": 8799
+    },
+    "rotor_bearing_1": {
+     "sigma": 4.086,
+     "n_fit": 35195,
+     "n_val": 8799
+    },
+    "rotor_bearing_2": {
+     "sigma": 4.479,
+     "n_fit": 35195,
+     "n_val": 8799
+    },
+    "generator_bearing_1": {
+     "sigma": 5.948,
+     "n_fit": 35195,
+     "n_val": 8799
+    },
+    "generator_bearing_2": {
+     "sigma": 5.273,
+     "n_fit": 35195,
+     "n_val": 8799
+    }
+   }
+  },
+  {
+   "id": "b-6-53",
+   "farm": "B",
+   "asset_id": 6,
+   "event_id": 53,
+   "event_label": "anomaly",
+   "event_description": "Rotor Bearing 2 - Damage",
+   "event_start": "2023-12-26T16:40:00",
+   "event_end": "2024-02-06T16:30:00",
+   "data_start": "2022-12-26T16:40:00",
+   "data_end": "2024-02-06T16:30:00",
+   "prediction_start": "2023-12-26T16:40:00",
+   "prediction_days": 42.0,
+   "targets_modelled": [
+    "gearbox_bearing_1",
+    "gearbox_bearing_2",
+    "gearbox_bearing_3",
+    "gearbox_bearing_4",
+    "gear_oil_inlet",
+    "gear_oil_tank",
+    "rotor_bearing_1",
+    "rotor_bearing_2",
+    "generator_bearing_1",
+    "generator_bearing_2"
+   ],
+   "targets_skipped": [],
+   "first_alert": {
+    "time": "2024-01-03T05:50:00",
+    "sensors": [
+     "rotor_bearing_2"
+    ],
+    "component": "main bearing",
+    "lead_days_before_event_end": 34.44,
+    "before_event_start": false,
+    "within_event_window": true
+   },
+   "first_alarm": null,
+   "alert_days": 28.59,
+   "alarm_days": 0.0,
+   "level_at_end": 1,
+   "peak_residual": {
+    "sensor": "rotor_bearing_2",
+    "column": "sensor_52_avg",
+    "value": 21.3,
+    "unit": "C"
+   },
+   "model_fit": {
+    "gearbox_bearing_1": {
+     "sigma": 1.033,
+     "n_fit": 38279,
+     "n_val": 9570
+    },
+    "gearbox_bearing_2": {
+     "sigma": 1.024,
+     "n_fit": 38279,
+     "n_val": 9570
+    },
+    "gearbox_bearing_3": {
+     "sigma": 1.015,
+     "n_fit": 38279,
+     "n_val": 9570
+    },
+    "gearbox_bearing_4": {
+     "sigma": 1.091,
+     "n_fit": 38279,
+     "n_val": 9570
+    },
+    "gear_oil_inlet": {
+     "sigma": 2.111,
+     "n_fit": 38279,
+     "n_val": 9570
+    },
+    "gear_oil_tank": {
+     "sigma": 1.219,
+     "n_fit": 38279,
+     "n_val": 9570
+    },
+    "rotor_bearing_1": {
+     "sigma": 3.187,
+     "n_fit": 38279,
+     "n_val": 9570
+    },
+    "rotor_bearing_2": {
+     "sigma": 2.887,
+     "n_fit": 38279,
+     "n_val": 9570
+    },
+    "generator_bearing_1": {
+     "sigma": 7.447,
+     "n_fit": 38279,
+     "n_val": 9570
+    },
+    "generator_bearing_2": {
+     "sigma": 4.808,
+     "n_fit": 38279,
+     "n_val": 9570
+    }
+   }
+  },
+  {
+   "id": "b-11-74",
+   "farm": "B",
+   "asset_id": 11,
+   "event_id": 74,
+   "event_label": "normal",
+   "event_description": null,
+   "event_start": "2023-01-03T23:00:00",
+   "event_end": "2023-01-17T07:00:00",
+   "data_start": "2022-01-01T23:00:00",
+   "data_end": "2023-01-23T07:00:00",
+   "prediction_start": "2023-01-01T23:00:00",
+   "prediction_days": 21.3,
+   "targets_modelled": [
+    "gearbox_bearing_1",
+    "gearbox_bearing_2",
+    "gearbox_bearing_3",
+    "gearbox_bearing_4",
+    "gear_oil_inlet",
+    "gear_oil_tank",
+    "rotor_bearing_1",
+    "rotor_bearing_2",
+    "generator_bearing_1",
+    "generator_bearing_2"
+   ],
+   "targets_skipped": [],
+   "first_alert": null,
+   "first_alarm": null,
+   "alert_days": 0.0,
+   "alarm_days": 0.0,
+   "level_at_end": 0,
+   "peak_residual": null,
+   "model_fit": {
+    "gearbox_bearing_1": {
+     "sigma": 0.893,
+     "n_fit": 38275,
+     "n_val": 9569
+    },
+    "gearbox_bearing_2": {
+     "sigma": 0.966,
+     "n_fit": 38275,
+     "n_val": 9569
+    },
+    "gearbox_bearing_3": {
+     "sigma": 0.851,
+     "n_fit": 38275,
+     "n_val": 9569
+    },
+    "gearbox_bearing_4": {
+     "sigma": 0.925,
+     "n_fit": 38275,
+     "n_val": 9569
+    },
+    "gear_oil_inlet": {
+     "sigma": 2.223,
+     "n_fit": 38275,
+     "n_val": 9569
+    },
+    "gear_oil_tank": {
+     "sigma": 1.06,
+     "n_fit": 38275,
+     "n_val": 9569
+    },
+    "rotor_bearing_1": {
+     "sigma": 3.33,
+     "n_fit": 38275,
+     "n_val": 9569
+    },
+    "rotor_bearing_2": {
+     "sigma": 3.307,
+     "n_fit": 38275,
+     "n_val": 9569
+    },
+    "generator_bearing_1": {
+     "sigma": 8.702,
+     "n_fit": 38275,
+     "n_val": 9569
+    },
+    "generator_bearing_2": {
+     "sigma": 5.46,
+     "n_fit": 38275,
+     "n_val": 9569
+    }
+   }
+  },
+  {
+   "id": "b-12-77",
+   "farm": "B",
+   "asset_id": 12,
+   "event_id": 77,
+   "event_label": "anomaly",
+   "event_description": "Turbine is in standstill since 01.08 due to rotorbearing damage.",
+   "event_start": "2023-06-01T00:00:00",
+   "event_end": "2023-07-31T00:00:00",
+   "data_start": "2022-05-29T00:00:00",
+   "data_end": "2023-08-01T00:00:00",
+   "prediction_start": "2023-05-29T00:00:00",
+   "prediction_days": 64.0,
+   "targets_modelled": [
+    "gearbox_bearing_1",
+    "gearbox_bearing_2",
+    "gearbox_bearing_3",
+    "gearbox_bearing_4",
+    "gear_oil_inlet",
+    "gear_oil_tank",
+    "rotor_bearing_1",
+    "rotor_bearing_2",
+    "generator_bearing_1",
+    "generator_bearing_2"
+   ],
+   "targets_skipped": [],
+   "first_alert": {
+    "time": "2023-06-06T01:10:00",
+    "sensors": [
+     "generator_bearing_2"
+    ],
+    "component": "generator bearing",
+    "lead_days_before_event_end": 54.95,
+    "before_event_start": false,
+    "within_event_window": true
+   },
+   "first_alarm": null,
+   "alert_days": 45.69,
+   "alarm_days": 0.0,
+   "level_at_end": 1,
+   "peak_residual": {
+    "sensor": "generator_bearing_2",
+    "column": "sensor_33_avg",
+    "value": 29.41,
+    "unit": "C"
+   },
+   "model_fit": {
+    "gearbox_bearing_1": {
+     "sigma": 1.599,
+     "n_fit": 39144,
+     "n_val": 9787
+    },
+    "gearbox_bearing_2": {
+     "sigma": 1.695,
+     "n_fit": 39144,
+     "n_val": 9787
+    },
+    "gearbox_bearing_3": {
+     "sigma": 1.643,
+     "n_fit": 39144,
+     "n_val": 9787
+    },
+    "gearbox_bearing_4": {
+     "sigma": 1.675,
+     "n_fit": 39144,
+     "n_val": 9787
+    },
+    "gear_oil_inlet": {
+     "sigma": 3.297,
+     "n_fit": 39144,
+     "n_val": 9787
+    },
+    "gear_oil_tank": {
+     "sigma": 1.856,
+     "n_fit": 39144,
+     "n_val": 9787
+    },
+    "rotor_bearing_1": {
+     "sigma": 4.413,
+     "n_fit": 39144,
+     "n_val": 9787
+    },
+    "rotor_bearing_2": {
+     "sigma": 5.523,
+     "n_fit": 39144,
+     "n_val": 9787
+    },
+    "generator_bearing_1": {
+     "sigma": 22.196,
+     "n_fit": 39144,
+     "n_val": 9787
+    },
+    "generator_bearing_2": {
+     "sigma": 5.417,
+     "n_fit": 39144,
+     "n_val": 9787
+    }
+   }
+  },
+  {
+   "id": "b-5-82",
+   "farm": "B",
+   "asset_id": 5,
+   "event_id": 82,
+   "event_label": "normal",
+   "event_description": null,
+   "event_start": "2023-09-26T23:00:00",
+   "event_end": "2023-10-08T23:00:00",
+   "data_start": "2022-09-23T23:00:00",
+   "data_end": "2023-10-10T23:00:00",
+   "prediction_start": "2023-09-23T23:00:00",
+   "prediction_days": 17.0,
+   "targets_modelled": [
+    "gearbox_bearing_1",
+    "gearbox_bearing_2",
+    "gearbox_bearing_3",
+    "gearbox_bearing_4",
+    "gear_oil_inlet",
+    "gear_oil_tank",
+    "rotor_bearing_1",
+    "rotor_bearing_2",
+    "generator_bearing_1",
+    "generator_bearing_2"
+   ],
+   "targets_skipped": [],
+   "first_alert": null,
+   "first_alarm": null,
+   "alert_days": 0.0,
+   "alarm_days": 0.0,
+   "level_at_end": 0,
+   "peak_residual": null,
+   "model_fit": {
+    "gearbox_bearing_1": {
+     "sigma": 1.678,
+     "n_fit": 37322,
+     "n_val": 9331
+    },
+    "gearbox_bearing_2": {
+     "sigma": 1.745,
+     "n_fit": 37322,
+     "n_val": 9331
+    },
+    "gearbox_bearing_3": {
+     "sigma": 1.634,
+     "n_fit": 37322,
+     "n_val": 9331
+    },
+    "gearbox_bearing_4": {
+     "sigma": 1.637,
+     "n_fit": 37322,
+     "n_val": 9331
+    },
+    "gear_oil_inlet": {
+     "sigma": 3.089,
+     "n_fit": 37322,
+     "n_val": 9331
+    },
+    "gear_oil_tank": {
+     "sigma": 1.743,
+     "n_fit": 37322,
+     "n_val": 9331
+    },
+    "rotor_bearing_1": {
+     "sigma": 2.574,
+     "n_fit": 37322,
+     "n_val": 9331
+    },
+    "rotor_bearing_2": {
+     "sigma": 25.544,
+     "n_fit": 37322,
+     "n_val": 9331
+    },
+    "generator_bearing_1": {
+     "sigma": 10.066,
+     "n_fit": 37322,
+     "n_val": 9331
+    },
+    "generator_bearing_2": {
+     "sigma": 5.454,
+     "n_fit": 37322,
+     "n_val": 9331
+    }
+   }
+  },
+  {
+   "id": "b-2-83",
+   "farm": "B",
+   "asset_id": 2,
+   "event_id": 83,
+   "event_label": "normal",
+   "event_description": null,
+   "event_start": "2023-07-01T00:00:00",
+   "event_end": "2023-09-30T00:00:00",
+   "data_start": "2022-06-29T00:00:00",
+   "data_end": "2023-10-05T00:00:00",
+   "prediction_start": "2023-06-29T00:00:00",
+   "prediction_days": 98.0,
+   "targets_modelled": [
+    "gearbox_bearing_1",
+    "gearbox_bearing_2",
+    "gearbox_bearing_3",
+    "gearbox_bearing_4",
+    "gear_oil_inlet",
+    "gear_oil_tank",
+    "rotor_bearing_1",
+    "rotor_bearing_2",
+    "generator_bearing_1",
+    "generator_bearing_2"
+   ],
+   "targets_skipped": [],
+   "first_alert": {
+    "time": "2023-06-29T20:30:00",
+    "sensors": [
+     "generator_bearing_1"
+    ],
+    "component": "generator bearing",
+    "lead_days_before_event_end": 92.15,
+    "before_event_start": true,
+    "within_event_window": true
+   },
+   "first_alarm": {
+    "time": "2023-08-13T15:10:00",
+    "sensors": [
+     "generator_bearing_2"
+    ],
+    "component": "generator bearing",
+    "lead_days_before_event_end": 47.37,
+    "before_event_start": false,
+    "within_event_window": true
+   },
+   "alert_days": 56.1,
+   "alarm_days": 52.38,
+   "level_at_end": 2,
+   "peak_residual": {
+    "sensor": "generator_bearing_1",
+    "column": "sensor_32_avg",
+    "value": 53.96,
+    "unit": "C"
+   },
+   "model_fit": {
+    "gearbox_bearing_1": {
+     "sigma": 2.752,
+     "n_fit": 36600,
+     "n_val": 9150
+    },
+    "gearbox_bearing_2": {
+     "sigma": 2.772,
+     "n_fit": 36600,
+     "n_val": 9150
+    },
+    "gearbox_bearing_3": {
+     "sigma": 2.935,
+     "n_fit": 36600,
+     "n_val": 9150
+    },
+    "gearbox_bearing_4": {
+     "sigma": 2.745,
+     "n_fit": 36600,
+     "n_val": 9150
+    },
+    "gear_oil_inlet": {
+     "sigma": 3.758,
+     "n_fit": 36600,
+     "n_val": 9150
+    },
+    "gear_oil_tank": {
+     "sigma": 2.883,
+     "n_fit": 36600,
+     "n_val": 9150
+    },
+    "rotor_bearing_1": {
+     "sigma": 4.974,
+     "n_fit": 36600,
+     "n_val": 9150
+    },
+    "rotor_bearing_2": {
+     "sigma": 5.538,
+     "n_fit": 36600,
+     "n_val": 9150
+    },
+    "generator_bearing_1": {
+     "sigma": 13.613,
+     "n_fit": 36600,
+     "n_val": 9150
+    },
+    "generator_bearing_2": {
+     "sigma": 3.911,
+     "n_fit": 36600,
+     "n_val": 9150
+    }
+   }
+  },
+  {
+   "id": "b-12-86",
+   "farm": "B",
+   "asset_id": 12,
+   "event_id": 86,
+   "event_label": "normal",
+   "event_description": null,
+   "event_start": "2023-04-28T17:30:00",
+   "event_end": "2023-05-12T01:10:00",
+   "data_start": "2022-04-27T17:30:00",
+   "data_end": "2023-05-18T01:10:00",
+   "prediction_start": "2023-04-27T17:30:00",
+   "prediction_days": 20.3,
+   "targets_modelled": [
+    "gearbox_bearing_1",
+    "gearbox_bearing_2",
+    "gearbox_bearing_3",
+    "gearbox_bearing_4",
+    "gear_oil_inlet",
+    "gear_oil_tank",
+    "rotor_bearing_1",
+    "rotor_bearing_2",
+    "generator_bearing_1",
+    "generator_bearing_2"
+   ],
+   "targets_skipped": [],
+   "first_alert": null,
+   "first_alarm": null,
+   "alert_days": 0.0,
+   "alarm_days": 0.0,
+   "level_at_end": 0,
+   "peak_residual": null,
+   "model_fit": {
+    "gearbox_bearing_1": {
+     "sigma": 1.768,
+     "n_fit": 39075,
+     "n_val": 9769
+    },
+    "gearbox_bearing_2": {
+     "sigma": 1.846,
+     "n_fit": 39075,
+     "n_val": 9769
+    },
+    "gearbox_bearing_3": {
+     "sigma": 1.767,
+     "n_fit": 39075,
+     "n_val": 9769
+    },
+    "gearbox_bearing_4": {
+     "sigma": 1.848,
+     "n_fit": 39075,
+     "n_val": 9769
+    },
+    "gear_oil_inlet": {
+     "sigma": 3.471,
+     "n_fit": 39075,
+     "n_val": 9769
+    },
+    "gear_oil_tank": {
+     "sigma": 1.997,
+     "n_fit": 39075,
+     "n_val": 9769
+    },
+    "rotor_bearing_1": {
+     "sigma": 4.875,
+     "n_fit": 39075,
+     "n_val": 9769
+    },
+    "rotor_bearing_2": {
+     "sigma": 5.831,
+     "n_fit": 39075,
+     "n_val": 9769
+    },
+    "generator_bearing_1": {
+     "sigma": 18.812,
+     "n_fit": 39075,
+     "n_val": 9769
+    },
+    "generator_bearing_2": {
+     "sigma": 5.774,
+     "n_fit": 39075,
+     "n_val": 9769
+    }
+   }
+  },
+  {
+   "id": "b-7-87",
+   "farm": "B",
+   "asset_id": 7,
+   "event_id": 87,
+   "event_label": "normal",
+   "event_description": null,
+   "event_start": "2023-09-14T23:00:00",
+   "event_end": "2023-09-30T23:00:00",
+   "data_start": "2022-09-13T23:00:00",
+   "data_end": "2023-10-04T23:00:00",
+   "prediction_start": "2023-09-13T23:00:00",
+   "prediction_days": 21.0,
+   "targets_modelled": [
+    "gearbox_bearing_1",
+    "gearbox_bearing_2",
+    "gearbox_bearing_3",
+    "gearbox_bearing_4",
+    "gear_oil_inlet",
+    "gear_oil_tank",
+    "rotor_bearing_1",
+    "rotor_bearing_2",
+    "generator_bearing_1",
+    "generator_bearing_2"
+   ],
+   "targets_skipped": [],
+   "first_alert": {
+    "time": "2023-09-22T22:20:00",
+    "sensors": [
+     "generator_bearing_2"
+    ],
+    "component": "generator bearing",
+    "lead_days_before_event_end": 8.03,
+    "before_event_start": false,
+    "within_event_window": true
+   },
+   "first_alarm": {
+    "time": "2023-09-27T05:30:00",
+    "sensors": [
+     "generator_bearing_1"
+    ],
+    "component": "generator bearing",
+    "lead_days_before_event_end": 3.73,
+    "before_event_start": false,
+    "within_event_window": true
+   },
+   "alert_days": 12.03,
+   "alarm_days": 1.28,
+   "level_at_end": 1,
+   "peak_residual": {
+    "sensor": "generator_bearing_1",
+    "column": "sensor_32_avg",
+    "value": 63.58,
+    "unit": "C"
+   },
+   "model_fit": {
+    "gearbox_bearing_1": {
+     "sigma": 1.506,
+     "n_fit": 36942,
+     "n_val": 9236
+    },
+    "gearbox_bearing_2": {
+     "sigma": 1.524,
+     "n_fit": 36942,
+     "n_val": 9236
+    },
+    "gearbox_bearing_3": {
+     "sigma": 1.433,
+     "n_fit": 36942,
+     "n_val": 9236
+    },
+    "gearbox_bearing_4": {
+     "sigma": 1.428,
+     "n_fit": 36942,
+     "n_val": 9236
+    },
+    "gear_oil_inlet": {
+     "sigma": 3.15,
+     "n_fit": 36942,
+     "n_val": 9236
+    },
+    "gear_oil_tank": {
+     "sigma": 1.656,
+     "n_fit": 36942,
+     "n_val": 9236
+    },
+    "rotor_bearing_1": {
+     "sigma": 4.202,
+     "n_fit": 36942,
+     "n_val": 9236
+    },
+    "rotor_bearing_2": {
+     "sigma": 3.929,
+     "n_fit": 36942,
+     "n_val": 9236
+    },
+    "generator_bearing_1": {
+     "sigma": 9.544,
+     "n_fit": 36942,
+     "n_val": 9236
+    },
+    "generator_bearing_2": {
+     "sigma": 4.867,
+     "n_fit": 36942,
+     "n_val": 9236
+    }
+   }
+  }
+ ]
+}
