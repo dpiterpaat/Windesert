@@ -36,10 +36,15 @@ export WINDESERT_HF_DATASET="<org>/<dataset>"
 
 ## Run
 
-Not built yet. Steps, one PR each where possible:
+```bash
+cd model
+python check_data.py        # checks config.json against the real files (farms A, B, C)
+```
+
+Steps, one PR each where possible:
 
 1. Scaffold: this folder, `config.json`, `.gitignore` entries. **(done)**
-2. Loader: stream farm A from Hugging Face, check the columns against `config.json`, fix the farm B/C paths.
+2. Loader: stream from Hugging Face, check the columns against `config.json`, fill in farm C sensors. **(done)**
 3. Model and alarm rule on farm A, tuning results.
 4. Freeze the config, run the blind test on farms B and C, write the results file.
 5. Dashboard reads `src/data/generated/*.json` instead of the mock data.
@@ -49,4 +54,6 @@ Not built yet. Steps, one PR each where possible:
 | File | What |
 |---|---|
 | `config.json` | Sensors per farm, event lists, alarm rule, scoring. Set `frozen: true` before farm B or C is run. |
+| `care.py` | Streams CARE files from Hugging Face (`read_event_info`, `read_feature_description`, `read_dataset`). |
+| `check_data.py` | Checks every event id and sensor in `config.json` against the real files. |
 | `requirements.txt` | Python dependencies (free, open source). |
