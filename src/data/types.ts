@@ -22,6 +22,28 @@ export interface TrendPoint {
   value: number;
 }
 
+/** Drivetrain component a maintenance task belongs to. Same ids as the parts in the turbine views. */
+export type ComponentId = "main-bearing" | "main-shaft" | "gearbox" | "generator";
+
+/**
+ * One recurring maintenance task, with the interval from the manufacturer's service plan
+ * next to the interval the Windesert model recommends for this turbine.
+ */
+export interface MaintenanceInterval {
+  id: string;
+  component: ComponentId;
+  /** What is done, e.g. "Regrease main bearing" */
+  task: string;
+  /** Interval in the manufacturer's (OEM) service plan, in days. Fixed for the turbine type. */
+  manufacturerIntervalDays: number;
+  /** Interval the model recommends for this turbine, in days, from its condition and reliability */
+  modelIntervalDays: number;
+  /** ISO date the task was last done. Next due date = lastDone + interval. */
+  lastDone: string;
+  /** One line from the model on why its interval differs from the manufacturer's */
+  reason: string;
+}
+
 export interface Turbine {
   id: string;
   name: string;
@@ -49,4 +71,6 @@ export interface Turbine {
   healthTrend: TrendPoint[];
   /** One-line explanation from the model for the current status */
   diagnosis: string;
+  /** Manufacturer vs model maintenance intervals, one entry per task */
+  maintenanceIntervals: MaintenanceInterval[];
 }
