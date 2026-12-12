@@ -1,0 +1,6 @@
+# Same versions as the data repo's environment, so the port reproduces its results (check_port.py).
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+pyarrow==26.0.1
+matplotlib==3.11.2

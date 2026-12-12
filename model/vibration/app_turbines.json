@@ -1,0 +1,16 @@
+{
+  "_note": "Which real NREL GRC recording each demo turbine in the app is scored on. Fixed and committed before turbines.py was run, so the mapping was not chosen from the results. Healthy recordings go to the two turbines that are healthy/monitor in the mock data, damaged ones to the warning/critical two, one recording per cross-validation fold where possible. Each recording is scored by the fold model that did not see it in training.",
+  "inputs": "shape",
+  "turbines": {
+    "wt-01": "H1",
+    "wt-02": "H5",
+    "wt-03": "D4",
+    "wt-04": "D9"
+  },
+  "status_rule": {
+    "_note": "Fixed before the run. PERSIST_S (10 s) comes from gearbox_failure_detection.py. 'warning' is not used: the model gives alarm or no alarm.",
+    "critical": "fused alarm (2 of 3 detectors) for at least PERSIST_S consecutive seconds",
+    "monitor": "no persistent fused alarm, but Q, T2 or SOFM alone in alarm for at least PERSIST_S consecutive seconds",
+    "healthy": "no detector in alarm for PERSIST_S consecutive seconds"
+  }
+}
