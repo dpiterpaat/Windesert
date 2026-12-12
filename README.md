@@ -1,4 +1,4 @@
-# Norrsken Fixathon
+# Windesert
 
 Hackathon app built with Vite, React 19, TypeScript, Tailwind CSS v4, shadcn/ui, React Router v7, TanStack Query, and Supabase. The repo is set up for building fast with Claude Code agents (see `CLAUDE.md` and `.claude/`).
 
