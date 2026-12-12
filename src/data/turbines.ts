@@ -1,4 +1,10 @@
-import type { FailureModeId, HealthStatus, Turbine, TrendPoint } from "./types";
+import type {
+  FailureModeId,
+  HealthStatus,
+  MaintenanceInterval,
+  Turbine,
+  TrendPoint,
+} from "./types";
 
 // MOCK DATA for the demo. Made-up wind farm, made-up positions.
 // Replace with real model output when the dataset is ready (same shape, see types.ts).
@@ -45,6 +51,39 @@ const MONTHS = [
 const trend = (values: number[]): TrendPoint[] =>
   values.map((value, i) => ({ date: MONTHS[i], value }));
 
+// PLACEHOLDER manufacturer service plan, the same for every turbine of this type.
+// Typical values for illustration only: replace with the figures from the OEM service manual.
+export const MANUFACTURER_PLAN = {
+  "mb-regrease": { component: "main-bearing", task: "Regrease main bearing", days: 182 },
+  "mb-inspect": { component: "main-bearing", task: "Inspect main bearing", days: 365 },
+  "gb-oil-sample": { component: "gearbox", task: "Take gearbox oil sample (lab)", days: 182 },
+  "gb-oil-change": { component: "gearbox", task: "Change gearbox oil", days: 1095 },
+  "gen-regrease": { component: "generator", task: "Regrease generator bearings", days: 182 },
+} as const satisfies Record<
+  string,
+  { component: MaintenanceInterval["component"]; task: string; days: number }
+>;
+
+type PlanTask = keyof typeof MANUFACTURER_PLAN;
+
+/** Last done date, the model's next date and its reason per task, merged with the manufacturer plan. */
+const intervals = (
+  rows: Record<PlanTask, [lastDone: string, modelNextDue: string, reason: string]>,
+): MaintenanceInterval[] =>
+  (Object.keys(MANUFACTURER_PLAN) as PlanTask[]).map((id) => {
+    const oem = MANUFACTURER_PLAN[id];
+    const [lastDone, modelNextDue, reason] = rows[id];
+    return {
+      id,
+      component: oem.component,
+      task: oem.task,
+      manufacturerIntervalDays: oem.days,
+      lastDone,
+      modelNextDue,
+      reason,
+    };
+  });
+
 export const turbines: Turbine[] = [
   {
     id: "wt-01",
@@ -69,6 +108,13 @@ export const turbines: Turbine[] = [
     nextMaintenance: "2027-03-10",
     healthTrend: trend([97, 97, 96, 96, 95, 95, 94, 94, 93, 93, 92, 92]),
     diagnosis: "All main bearing signals are within normal range.",
+    maintenanceIntervals: intervals({
+      "mb-regrease": ["2026-09-14", "2027-06-11", "Temperature and vibration are stable, so the grease lasts longer."],
+      "mb-inspect": ["2026-09-14", "2028-03-12", "Health index 92/100 and no defect frequencies in the vibration."],
+      "gb-oil-sample": ["2026-09-14", "2027-06-11", "Online particle sensor: low, stable count. A lab sample is not needed sooner."],
+      "gb-oil-change": ["2025-03-02", "2029-03-01", "Particle count is low and the load history is light, so the oil ages slowly."],
+      "gen-regrease": ["2026-09-14", "2027-04-12", "Generator temperature is normal."],
+    }),
   },
   {
     id: "wt-02",
@@ -94,6 +140,13 @@ export const turbines: Turbine[] = [
     healthTrend: trend([90, 89, 88, 86, 85, 83, 81, 80, 78, 77, 75, 74]),
     diagnosis:
       "Bearing temperature is slowly rising. The pattern suggests aging grease.",
+    maintenanceIntervals: intervals({
+      "mb-regrease": ["2026-07-02", "2026-12-18", "Bearing temperature is rising, which points to aging grease."],
+      "mb-inspect": ["2026-07-02", "2027-07-02", "No defect frequencies yet. The manufacturer date is enough."],
+      "gb-oil-sample": ["2026-07-02", "2026-12-31", "Online particle sensor: normal count. Follow the manufacturer plan."],
+      "gb-oil-change": ["2024-11-18", "2027-11-18", "No change from the manufacturer plan."],
+      "gen-regrease": ["2026-07-02", "2026-12-31", "No change from the manufacturer plan."],
+    }),
   },
   {
     id: "wt-03",
@@ -119,6 +172,13 @@ export const turbines: Turbine[] = [
     healthTrend: trend([86, 84, 81, 78, 74, 70, 66, 63, 60, 57, 54, 51]),
     diagnosis:
       "Vibration peaks at the outer race defect frequency point to early spalling.",
+    maintenanceIntervals: intervals({
+      "mb-regrease": ["2026-10-03", "2027-01-01", "Early spalling: fresh grease slows the damage and flushes out debris."],
+      "mb-inspect": ["2026-10-28", "2026-12-27", "Outer race defect frequency is growing. Inspect to measure the spall."],
+      "gb-oil-sample": ["2026-09-11", "2026-12-19", "Online particle sensor: count is rising. Take a lab sample to confirm what the particles are."],
+      "gb-oil-change": ["2024-06-05", "2027-06-05", "No change from the manufacturer plan."],
+      "gen-regrease": ["2026-08-20", "2027-02-18", "No change from the manufacturer plan."],
+    }),
   },
   {
     id: "wt-04",
@@ -144,6 +204,13 @@ export const turbines: Turbine[] = [
     healthTrend: trend([80, 77, 73, 68, 63, 57, 50, 44, 38, 32, 27, 23]),
     diagnosis:
       "Advanced spalling on the outer race. Turbine stopped by the protection system.",
+    maintenanceIntervals: intervals({
+      "mb-regrease": ["2026-11-20", "2026-12-14", "Advanced spalling: keep the bearing greased until it is replaced."],
+      "mb-inspect": ["2026-12-01", "2026-12-15", "Bearing is close to failure. Inspect before the replacement is planned."],
+      "gb-oil-sample": ["2026-10-15", "2026-12-14", "Online particle sensor: high, fast-rising iron count. Take a lab sample to confirm the source."],
+      "gb-oil-change": ["2025-08-19", "2028-08-18", "Wait for the lab sample result before changing the oil."],
+      "gen-regrease": ["2026-08-08", "2027-02-06", "No change from the manufacturer plan."],
+    }),
   },
 ];
 

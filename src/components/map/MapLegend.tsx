@@ -1,28 +1,30 @@
 import { useMemo } from "react";
-import { STATUS_META } from "@/data/turbines";
-import type { HealthStatus, Turbine } from "@/data/types";
+import type { Turbine } from "@/data/types";
 import { cn } from "@/lib/utils";
-import { GLASS, STATUS_DOT, STATUS_LEGEND_ORDER } from "./status-classes";
+import { GLASS, STATUS_DOT } from "./status-classes";
 
-/** Status colors used by the rings, with how many turbines are in each. */
+/** Ring colors: only alarms have a color, everything else is gray. */
 export function MapLegend({ turbines, className }: { turbines: Turbine[]; className?: string }) {
   const counts = useMemo(() => {
-    const result: Record<HealthStatus, number> = { healthy: 0, monitor: 0, warning: 0, critical: 0 };
-    for (const t of turbines) result[t.status] += 1;
-    return result;
+    const critical = turbines.filter((t) => t.status === "critical").length;
+    const warning = turbines.filter((t) => t.status === "warning").length;
+    return { critical, warning, normal: turbines.length - critical - warning };
   }, [turbines]);
 
+  const items = [
+    { key: "critical", label: "Critical", dot: STATUS_DOT.critical, count: counts.critical },
+    { key: "warning", label: "Warning", dot: STATUS_DOT.warning, count: counts.warning },
+    { key: "normal", label: "No alarm", dot: STATUS_DOT.healthy, count: counts.normal },
+  ];
+
   return (
-    <div className={cn(GLASS, "rounded-xl px-3 py-2", className)}>
-      <p className="mb-1.5 text-[10px] font-medium tracking-wide text-muted-foreground uppercase">
-        Main bearing health
-      </p>
-      <ul className="grid grid-cols-2 gap-x-4 gap-y-1 sm:flex sm:items-center sm:gap-4">
-        {STATUS_LEGEND_ORDER.map((status) => (
-          <li key={status} className="flex items-center gap-1.5 text-xs">
-            <span aria-hidden className={cn("size-2 rounded-full", STATUS_DOT[status])} />
-            <span className="text-foreground">{STATUS_META[status].label}</span>
-            <span className="font-mono text-muted-foreground tabular-nums">{counts[status]}</span>
+    <div className={cn(GLASS, "rounded-md px-3 py-2", className)}>
+      <ul className="flex items-center gap-4">
+        {items.map((item) => (
+          <li key={item.key} className="flex items-center gap-1.5 text-xs">
+            <span aria-hidden className={cn("size-2 rounded-full", item.dot)} />
+            <span className="text-foreground">{item.label}</span>
+            <span className="font-mono text-muted-foreground tabular-nums">{item.count}</span>
           </li>
         ))}
       </ul>

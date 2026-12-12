@@ -37,17 +37,17 @@ export type RGB = [number, number, number];
  */
 export const MAP_COLORS = {
   status: {
-    healthy: [0, 212, 146], // --status-healthy oklch(0.765 0.177 163.223)
-    monitor: [0, 188, 255], // --status-monitor oklch(0.746 0.16 232.661)
-    warning: [255, 185, 0], // --status-warning oklch(0.828 0.189 84.429)
-    critical: [255, 99, 126], // --status-critical oklch(0.712 0.194 13.428)
+    healthy: [122, 122, 122], // --status-healthy oklch(0.58 0 0)
+    monitor: [171, 171, 171], // --status-monitor oklch(0.74 0 0)
+    warning: [251, 182, 27], // --status-warning oklch(0.82 0.165 80)
+    critical: [243, 65, 60], // --status-critical oklch(0.64 0.215 27)
   } satisfies Record<HealthStatus, RGB>,
-  background: [14, 15, 19] as RGB, // --background oklch(0.17 0.008 265)
-  water: [22, 29, 37] as RGB, // --background with a little blue, for lakes and sea
-  labelText: [245, 245, 245] as RGB, // --foreground oklch(0.97 0 0)
-  labelBackground: [22, 24, 28] as RGB, // --popover oklch(0.21 0.008 265)
-  labelBorder: [255, 255, 255] as RGB, // --border is white at 8%
-  model: [226, 230, 236] as RGB, // neutral light gray for the fallback turbine mesh
+  background: [23, 23, 23] as RGB, // --background oklch(0.205 0 0)
+  water: [28, 32, 35] as RGB, // --background with a little blue, for lakes and sea
+  labelText: [232, 232, 232] as RGB, // --foreground oklch(0.93 0 0)
+  labelBackground: [34, 34, 34] as RGB, // --popover oklch(0.25 0 0)
+  labelBorder: [255, 255, 255] as RGB, // --border is white at 11%
+  model: [200, 200, 200] as RGB, // neutral light gray for the fallback turbine mesh
 };
 
 export const rgba = (rgb: RGB, alpha = 255): [number, number, number, number] => [rgb[0], rgb[1], rgb[2], alpha];

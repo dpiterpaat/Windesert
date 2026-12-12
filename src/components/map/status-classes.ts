@@ -15,7 +15,5 @@ export const STATUS_DOT: Record<HealthStatus, string> = {
   critical: "bg-status-critical",
 };
 
-export const STATUS_LEGEND_ORDER: HealthStatus[] = ["healthy", "monitor", "warning", "critical"];
-
-/** Floating glass surface, same look as the dashboard's map header. */
-export const GLASS = "border border-border bg-background/75 shadow-lg backdrop-blur-md";
+/** Floating surface over the map: solid panel, no glass effect (operator style). */
+export const GLASS = "border border-border bg-surface/95 shadow-md";

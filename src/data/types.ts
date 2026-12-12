@@ -22,6 +22,29 @@ export interface TrendPoint {
   value: number;
 }
 
+/** Drivetrain component a maintenance task belongs to. Same ids as the parts in the turbine views. */
+export type ComponentId = "main-bearing" | "main-shaft" | "gearbox" | "generator";
+
+/**
+ * One recurring maintenance task. The manufacturer's service plan repeats it at a fixed interval.
+ * The model does NOT set a new interval: it gives one recommended date for the next time,
+ * from the turbine's current condition, and recomputes that date when new data arrives.
+ */
+export interface MaintenanceInterval {
+  id: string;
+  component: ComponentId;
+  /** What is done, e.g. "Regrease main bearing" */
+  task: string;
+  /** Interval in the manufacturer's (OEM) service plan, in days. Fixed for the turbine type. */
+  manufacturerIntervalDays: number;
+  /** ISO date the task was last done. Manufacturer's next date = lastDone + manufacturerIntervalDays. */
+  lastDone: string;
+  /** ISO date the model recommends for the next time. A single date, not a repeating interval. */
+  modelNextDue: string;
+  /** One line from the model on why its date differs from the manufacturer's (or why it agrees) */
+  reason: string;
+}
+
 export interface Turbine {
   id: string;
   name: string;
@@ -49,4 +72,6 @@ export interface Turbine {
   healthTrend: TrendPoint[];
   /** One-line explanation from the model for the current status */
   diagnosis: string;
+  /** Manufacturer schedule vs the model's recommended next date, one entry per task */
+  maintenanceIntervals: MaintenanceInterval[];
 }

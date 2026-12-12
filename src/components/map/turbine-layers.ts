@@ -85,6 +85,7 @@ export function buildTurbineLayers(input: TurbineLayerInput, timeMs: number): La
   const isActive = (t: Turbine) => t.id === hoveredId || t.id === selectedId;
   const activeTrigger = `${hoveredId}|${selectedId}`;
   const statusColor = (t: Turbine) => MAP_COLORS.status[t.status];
+  const isAlarm = (t: Turbine) => t.status === "critical" || t.status === "warning";
   const layers: LayersList = [];
 
   // 1. Health ring on the ground
@@ -97,8 +98,10 @@ export function buildTurbineLayers(input: TurbineLayerInput, timeMs: number): La
       getRadius: (t) => (isActive(t) ? RING_RADIUS_M * 1.12 : RING_RADIUS_M),
       filled: true,
       stroked: true,
-      getFillColor: (t) => rgba(statusColor(t), isActive(t) ? 92 : 44),
-      getLineColor: (t) => rgba(statusColor(t), isActive(t) ? 255 : 185),
+      // Only alarms get a filled ring; normal turbines get a thin gray outline.
+      getFillColor: (t) =>
+        rgba(statusColor(t), isAlarm(t) ? (isActive(t) ? 110 : 70) : isActive(t) ? 40 : 0),
+      getLineColor: (t) => rgba(statusColor(t), isActive(t) || isAlarm(t) ? 255 : 140),
       lineWidthUnits: "pixels",
       getLineWidth: (t) => (isActive(t) ? 3 : 1.5),
       pickable: true,

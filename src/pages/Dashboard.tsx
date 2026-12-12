@@ -1,9 +1,6 @@
 import { useNavigate } from "react-router-dom";
-import { FailureModesPanel } from "@/components/dashboard/FailureModesPanel";
-import { FleetStatusPanel } from "@/components/dashboard/FleetStatusPanel";
-import { HealthTrendPanel } from "@/components/dashboard/HealthTrendPanel";
-import { MaintenancePanel } from "@/components/dashboard/MaintenancePanel";
-import { MapHeader } from "@/components/dashboard/MapHeader";
+import { AlarmList } from "@/components/dashboard/AlarmList";
+import { StatusBar } from "@/components/dashboard/StatusBar";
 import { AppShell } from "@/components/layout/AppShell";
 import { TurbineMap } from "@/components/map/TurbineMap";
 import { turbines } from "@/data/turbines";
@@ -13,26 +10,19 @@ export default function Dashboard() {
 
   return (
     <AppShell>
-      <div className="flex min-h-svh flex-col">
-        {/* Map: full width, 70% of the screen height */}
-        <section aria-label="Wind farm map" className="relative h-[70svh] min-h-[420px] w-full">
-          <TurbineMap
-            turbines={turbines}
-            onSelect={(t) => navigate(`/turbines/${t.id}`)}
-          />
-          <MapHeader turbines={turbines} className="absolute inset-x-3 top-3 z-10" />
-        </section>
+      <div className="flex min-h-svh flex-col xl:h-svh">
+        <StatusBar turbines={turbines} />
 
-        {/* Overview cards: the remaining 30% */}
-        <section
-          aria-label="Fleet overview"
-          className="grid flex-1 grid-cols-1 gap-3 p-3 md:grid-cols-2 xl:h-[30svh] xl:min-h-[250px] xl:grid-cols-4 [&>*]:min-h-[220px] xl:[&>*]:min-h-0"
-        >
-          <FleetStatusPanel turbines={turbines} index={0} />
-          <HealthTrendPanel turbines={turbines} index={1} />
-          <FailureModesPanel turbines={turbines} index={2} />
-          <MaintenancePanel turbines={turbines} index={3} />
-        </section>
+        {/* Overview: map with alarm-colored turbines, and the active alarm list beside it */}
+        <div className="flex flex-1 flex-col xl:min-h-0 xl:flex-row">
+          <AlarmList
+            turbines={turbines}
+            className="border-b border-border xl:order-2 xl:w-[400px] xl:shrink-0 xl:border-b-0 xl:border-l"
+          />
+          <section aria-label="Wind farm map" className="relative h-[60svh] min-h-[420px] w-full xl:h-auto xl:min-w-0 xl:flex-1">
+            <TurbineMap turbines={turbines} onSelect={(t) => navigate(`/turbines/${t.id}`)} />
+          </section>
+        </div>
       </div>
     </AppShell>
   );

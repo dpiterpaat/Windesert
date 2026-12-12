@@ -66,3 +66,22 @@ export const NEXT_ACTION: Record<HealthStatus, string> = {
   monitor: "Regrease and take oil sample",
   healthy: "Routine service",
 };
+
+/** Only these statuses raise an alarm. Healthy and monitor are "normal" for the operator. */
+export const isAlarm = (t: Turbine) => t.status === "critical" || t.status === "warning";
+
+/** Alarm priority shown to the operator, as in a SCADA alarm list. */
+export const ALARM_PRIORITY: Record<"critical" | "warning", { code: string; label: string }> = {
+  critical: { code: "P1", label: "Critical" },
+  warning: { code: "P2", label: "Warning" },
+};
+
+/** Active alarms: critical first, then the shortest remaining useful life. */
+export const activeAlarms = (turbines: Turbine[]) =>
+  turbines
+    .filter(isAlarm)
+    .sort(
+      (a, b) =>
+        STATUS_ORDER.indexOf(a.status) - STATUS_ORDER.indexOf(b.status) ||
+        a.remainingUsefulLifeDays - b.remainingUsefulLifeDays,
+    );
