@@ -341,41 +341,109 @@ def groups() -> dict:
 
 
 def setup_farm_c():
-    """Map farm C sensors by description (feature_description.csv, latin-1)."""
-    p = list(FARMS["C"]["dir"].rglob("feature_description.csv"))
-    if not p:
+    """Farm C sensor map, chosen by description from feature_description.csv (handoff 0.6)."""
+    if dataset_path("C", 12) is None:
         return False
-    fd = pd.read_csv(p[0], sep=";", encoding="latin-1")
-    fd["d"] = fd["description"].astype(str).str.lower()
-
-    def pick(*keys, exclude=()):
-        for _, r in fd.iterrows():
-            if all(k in r["d"] for k in keys) and not any(x in r["d"] for x in exclude):
-                return f"{r['sensor_name']}_avg"
-        return None
-    inputs = {"ambient": pick("outside", "temp") or pick("ambient", "temp"),
-              "wind": pick("wind speed"), "power": "power_6_avg",
-              "rpm": pick("rotor", "speed", exclude=("generator",)) or pick("rotor", "rpm")}
-    FARMS["C"]["inputs"] = {k: v for k, v in inputs.items() if v}
-    tg = {}
-    for _, r in fd.iterrows():
-        d, name = r["d"], f"{r['sensor_name']}_avg"
-        if r["sensor_name"] in ("sensor_94",):
-            tg[name] = ("Gear oil level", "level", "Gear oil system")
-        elif r["sensor_name"] in ("sensor_117", "sensor_118"):
-            tg[name] = (f"Gearbox oil pressure ({r['sensor_name']})", "level", "Gear oil system")
-        elif r["sensor_name"] in ("sensor_87", "sensor_88", "sensor_89"):
-            tg[name] = (f"Gear oil pump current ({r['sensor_name']})", "level", "Gear oil system")
-        elif "temp" in d and ("gear" in d and "oil" in d):
-            tg[name] = (str(r["description"])[:48], "temp", "Gear oil")
-        elif "temp" in d and "planet" in d:
-            tg[name] = (str(r["description"])[:48], "temp", "Gearbox bearing")
-    FARMS["C"]["targets"] = dict(list(tg.items())[:12])
+    FARMS["C"]["inputs"] = {"ambient": "sensor_7_avg", "wind": "wind_speed_236_avg",
+                            "power": "power_6_avg", "rpm": "sensor_144_avg"}
+    FARMS["C"]["targets"] = {
+        "sensor_94_avg": ("Gearbox oil level", "level", "Gear oil system"),
+        "sensor_117_avg": ("Gearbox oil pressure input 1", "level", "Gear oil system"),
+        "sensor_118_avg": ("Gearbox oil pressure input 2", "level", "Gear oil system"),
+        "sensor_87_avg": ("Gear oil pump A motor current", "level", "Gear oil system"),
+        "sensor_88_avg": ("Gear oil pump B motor current", "level", "Gear oil system"),
+        "sensor_89_avg": ("Gear oil pump C motor current", "level", "Gear oil system"),
+        "sensor_187_avg": ("Gearbox oil temperature 2", "temp", "Gear oil"),
+        "sensor_189_avg": ("Gearbox oil inlet temperature 1", "temp", "Gear oil"),
+        "sensor_152_avg": ("Planetary bearing A2 temperature", "temp", "Gearbox bearing"),
+        "sensor_159_avg": ("Planetary bearing A1 temperature", "temp", "Gearbox bearing"),
+    }
     return True
+
+
+CASE_EVENTS = [51, 10, 0, 40, 38]  # farm A case studies shown on the map
+DEFAULT_TARGET = {"Gearbox bearing": "sensor_11_avg", "Gearbox": "sensor_11_avg",
+                  "Generator bearing": "sensor_13_avg", None: "sensor_11_avg"}
+
+
+def event_row(r: dict, set_name: str) -> dict:
+    f = FARMS[r["farm"]]
+    g = f["groups"].get(r["event_id"])
+    return {"key": f"{r['farm']}{r['event_id']}", "farm": r["farm"], "eventId": r["event_id"], "assetId": r["asset_id"],
+            "set": set_name, "role": r["role"], "group": g,
+            "component": f["faults"].get(r["event_id"]) or ("Normal period" if r["role"] == "normal" else "Other fault"),
+            "description": r["description"] if r["description"] != "nan" else "",
+            "targets": r["n_targets"],
+            "alert": r["alert"], "alarm": r["alarm"]}
+
+
+def export():
+    cfg = json.loads(CFG.read_text())
+    rule = cfg["rule"]
+    a = json.loads((WORK / "farm_a.json").read_text())
+    b = json.loads((WORK / "blind.json").read_text()) if (WORK / "blind.json").exists() else []
+    farms_blind = sorted({r["farm"] for r in b})
+    results = {
+        "generatedAt": time.strftime("%Y-%m-%d %H:%M"), "model": cfg["model"], "rule": rule,
+        "frozenAt": cfg["frozen_at"], "tuningNote": cfg["tuning_note"], "blindFarms": farms_blind,
+        "tuning": tally(a, groups()), "blind": tally(b, groups()),
+        "events": [event_row(r, "tuning") for r in a] + [event_row(r, "blind test") for r in b],
+    }
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "results.json").write_text(json.dumps(results, indent=1))
+
+    ei = event_info("A")
+    cases = []
+    for e in CASE_EVENTS:
+        r = analyse("A", e, rule, ei[ei["event_id"] == e].iloc[0], keep_series=True)
+        df, pt = r.pop("_df"), r.pop("_per_target")
+        comp = FARMS["A"]["faults"].get(e)
+        lvl = r["alarm"] or r["alert"]
+        t = next((k for k, v in pt.items() if lvl and v["label"] == lvl["sensor"]), DEFAULT_TARGET.get(comp, "sensor_11_avg"))
+        sig = pt[t]["_sigma"]
+        s = pd.DataFrame({"t": df["time_stamp"], "m": df[t], "p": pt[t]["_pred"]}).set_index("t").resample("6h").mean()
+        s = s.dropna(how="all")
+        series = [{"t": i.strftime("%Y-%m-%dT%H:%M"), "m": None if pd.isna(row.m) else round(float(row.m), 1),
+                   "p": None if pd.isna(row.p) else round(float(row.p), 1)} for i, row in s.iterrows()]
+        last = df[df["train_test"] == "prediction"]
+        win_status = last["status_type_id"].value_counts(normalize=True)
+        downtime_share = float(win_status.get(3, 0) + win_status.get(4, 0))
+        tg = pt[t]
+        if lvl:
+            text = (f"{lvl['sensor']} ran up to {tg['peak_resid']:.1f} °C above the model's expected value. "
+                    f"{'Alarm' if r['alarm'] else 'Alert'} raised {lvl['time'][:16]}. "
+                    f"Inspect the {lvl['component'].lower()} within 2 weeks.")
+        elif downtime_share > 0.9:
+            text = ("No alert: the turbine was stopped (downtime) for almost the whole logged fault window, "
+                    "so the temperature sensors could not show the fault before it was logged.")
+        else:
+            text = (f"No sustained deviation: {tg['label']} stayed within the alert band "
+                    f"(peak {tg['peak_z']}σ for under 6 h). No action from temperature data.")
+        cases.append({
+            "id": f"a-{r['asset_id']}-{e}", "farm": "A", "assetId": r["asset_id"], "eventId": e,
+            "name": f"Farm A · Turbine {r['asset_id']}", "eventLabel": r["label"],
+            "eventDescription": r["description"] if r["description"] != "nan" else "Normal operation (no logged fault)",
+            "component": comp, "status": "critical" if r["alarm"] else "warning" if r["alert"] else "healthy",
+            "alert": r["alert"], "alarm": r["alarm"], "sensor": tg["label"], "sigma": round(sig, 2),
+            "peakResidualC": tg["peak_resid"], "peakZ": tg["peak_z"], "absLimitC": tg.get("abs_limit_c"),
+            "trainStart": r["train_start"], "predStart": r["pred_start"], "eventStart": r["event_start"], "eventEnd": r["event_end"],
+            "downtimeShareInWindow": round(downtime_share, 2),
+            "latest": {"powerNorm": round(float(last["power_30_avg"].dropna().iloc[-1]), 2) if last["power_30_avg"].notna().any() else None,
+                       "windMS": round(float(last["wind_speed_3_avg"].dropna().iloc[-1]), 1) if last["wind_speed_3_avg"].notna().any() else None,
+                       "tempC": round(float(last[t].dropna().iloc[-1]), 1) if last[t].notna().any() else None,
+                       "operating": bool(last["status_type_id"].iloc[-1] in (0, 1, 2))},
+            "operatorCard": {"text": text, "generatedBy": "template"},
+            "series": series,
+        })
+        print(f"  case {e}: {len(series)} points, status {cases[-1]['status']}")
+    (OUT / "cases.json").write_text(json.dumps(cases))
+    print("wrote", OUT / "results.json", OUT / "cases.json")
 
 
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "tune"
+    if mode == "export":
+        return export()
     WORK.mkdir(parents=True, exist_ok=True)
     print(f"model: {MODEL_NAME}")
     if mode == "tune":

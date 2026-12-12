@@ -1,0 +1,942 @@
+{
+ "generatedAt": "2026-12-12 16:33",
+ "model": "LightGBM",
+ "rule": {
+  "alert": {
+   "sigma": 2.0,
+   "rows": 36
+  },
+  "alarm": {
+   "sigma": 3.0,
+   "rows": 144
+  },
+  "release": {
+   "sigma": 1.0,
+   "rows": 144
+  },
+  "smooth_rows": 6,
+  "abs_margin_c": 5.0,
+  "abs_rows": 6,
+  "valid_status": [
+   0,
+   1,
+   2
+  ],
+  "train_status": [
+   0,
+   2
+  ],
+  "sigma_from": "last 20% of train rows (held out from the fit)"
+ },
+ "frozenAt": "2026-12-12 16:31 CET",
+ "tuningNote": "Farm A tuning run (LightGBM, default rule from handoff 0.13): 0 of 4 failures caught at alert or alarm level; 6 of 10 normal periods raised an alert, 0 an alarm; 0 of 7 contrast events alarmed. The gearbox fault windows (A51, A72, A10) contain only downtime/service rows (status 3/4), so nothing can be evaluated there. Generator bearing windows (A0, A40) peak at 4-5 sigma, no higher than normal periods (2-9 sigma). No setting separated faults from normals, so the default rule is frozen unchanged rather than fitted to noise. Frozen before farm B or C was run.",
+ "blindFarms": [
+  "B",
+  "C"
+ ],
+ "tuning": {
+  "alert": {
+   "faults_total": 4,
+   "caught": 0,
+   "caught_ids": [],
+   "missed_ids": [
+    "A-T21-gearbox",
+    "A0",
+    "A40",
+    "A10"
+   ],
+   "mean_lead_days_to_end": null,
+   "normal_total": 10,
+   "false_alarms": 6,
+   "false_alarm_ids": [
+    "A69",
+    "A13",
+    "A24",
+    "A38",
+    "A71",
+    "A14"
+   ],
+   "contrast_total": 7,
+   "contrast_alarms": 0
+  },
+  "alarm": {
+   "faults_total": 4,
+   "caught": 0,
+   "caught_ids": [],
+   "missed_ids": [
+    "A-T21-gearbox",
+    "A0",
+    "A40",
+    "A10"
+   ],
+   "mean_lead_days_to_end": null,
+   "normal_total": 10,
+   "false_alarms": 0,
+   "false_alarm_ids": [],
+   "contrast_total": 7,
+   "contrast_alarms": 0
+  }
+ },
+ "blind": {
+  "alert": {
+   "faults_total": 6,
+   "caught": 6,
+   "caught_ids": [
+    "B53",
+    "B27",
+    "B77",
+    "C12",
+    "C39",
+    "C49"
+   ],
+   "missed_ids": [],
+   "mean_lead_days_to_end": 29.3,
+   "normal_total": 13,
+   "false_alarms": 10,
+   "false_alarm_ids": [
+    "B83",
+    "B21",
+    "B2",
+    "B23",
+    "B87",
+    "B74",
+    "C36",
+    "C54",
+    "C41",
+    "C88"
+   ],
+   "contrast_total": 3,
+   "contrast_alarms": 3
+  },
+  "alarm": {
+   "faults_total": 6,
+   "caught": 1,
+   "caught_ids": [
+    "B27"
+   ],
+   "missed_ids": [
+    "B53",
+    "B77",
+    "C12",
+    "C39",
+    "C49"
+   ],
+   "mean_lead_days_to_end": 34.8,
+   "normal_total": 13,
+   "false_alarms": 5,
+   "false_alarm_ids": [
+    "B83",
+    "B2",
+    "B87",
+    "C41",
+    "C88"
+   ],
+   "contrast_total": 3,
+   "contrast_alarms": 0
+  }
+ },
+ "events": [
+  {
+   "key": "A68",
+   "farm": "A",
+   "eventId": 68,
+   "assetId": 11,
+   "set": "tuning",
+   "role": "contrast",
+   "group": null,
+   "component": "Other fault",
+   "description": "Transformer failure",
+   "targets": 4,
+   "alert": null,
+   "alarm": null
+  },
+  {
+   "key": "A22",
+   "farm": "A",
+   "eventId": 22,
+   "assetId": 21,
+   "set": "tuning",
+   "role": "contrast",
+   "group": null,
+   "component": "Other fault",
+   "description": "Hydraulic group",
+   "targets": 4,
+   "alert": null,
+   "alarm": null
+  },
+  {
+   "key": "A72",
+   "farm": "A",
+   "eventId": 72,
+   "assetId": 21,
+   "set": "tuning",
+   "role": "fault",
+   "group": "A-T21-gearbox",
+   "component": "Gearbox bearing",
+   "description": "Gearbox failure",
+   "targets": 4,
+   "alert": null,
+   "alarm": null
+  },
+  {
+   "key": "A73",
+   "farm": "A",
+   "eventId": 73,
+   "assetId": 0,
+   "set": "tuning",
+   "role": "contrast",
+   "group": null,
+   "component": "Other fault",
+   "description": "Hydraulic group",
+   "targets": 4,
+   "alert": null,
+   "alarm": null
+  },
+  {
+   "key": "A0",
+   "farm": "A",
+   "eventId": 0,
+   "assetId": 0,
+   "set": "tuning",
+   "role": "fault",
+   "group": null,
+   "component": "Generator bearing",
+   "description": "Generator bearing failure",
+   "targets": 4,
+   "alert": null,
+   "alarm": null
+  },
+  {
+   "key": "A26",
+   "farm": "A",
+   "eventId": 26,
+   "assetId": 0,
+   "set": "tuning",
+   "role": "contrast",
+   "group": null,
+   "component": "Other fault",
+   "description": "Hydraulic group",
+   "targets": 4,
+   "alert": null,
+   "alarm": null
+  },
+  {
+   "key": "A40",
+   "farm": "A",
+   "eventId": 40,
+   "assetId": 10,
+   "set": "tuning",
+   "role": "fault",
+   "group": null,
+   "component": "Generator bearing",
+   "description": "Generator bearing failure",
+   "targets": 4,
+   "alert": null,
+   "alarm": null
+  },
+  {
+   "key": "A42",
+   "farm": "A",
+   "eventId": 42,
+   "assetId": 10,
+   "set": "tuning",
+   "role": "contrast",
+   "group": null,
+   "component": "Other fault",
+   "description": "Hydraulic group",
+   "targets": 4,
+   "alert": null,
+   "alarm": null
+  },
+  {
+   "key": "A10",
+   "farm": "A",
+   "eventId": 10,
+   "assetId": 10,
+   "set": "tuning",
+   "role": "fault",
+   "group": null,
+   "component": "Gearbox",
+   "description": "Gearbox failure",
+   "targets": 4,
+   "alert": null,
+   "alarm": null
+  },
+  {
+   "key": "A45",
+   "farm": "A",
+   "eventId": 45,
+   "assetId": 13,
+   "set": "tuning",
+   "role": "contrast",
+   "group": null,
+   "component": "Other fault",
+   "description": "Hydraulic group",
+   "targets": 4,
+   "alert": null,
+   "alarm": null
+  },
+  {
+   "key": "A84",
+   "farm": "A",
+   "eventId": 84,
+   "assetId": 13,
+   "set": "tuning",
+   "role": "contrast",
+   "group": null,
+   "component": "Other fault",
+   "description": "Hydraulic group",
+   "targets": 4,
+   "alert": null,
+   "alarm": null
+  },
+  {
+   "key": "A25",
+   "farm": "A",
+   "eventId": 25,
+   "assetId": 11,
+   "set": "tuning",
+   "role": "normal",
+   "group": null,
+   "component": "Normal period",
+   "description": "",
+   "targets": 4,
+   "alert": null,
+   "alarm": null
+  },
+  {
+   "key": "A69",
+   "farm": "A",
+   "eventId": 69,
+   "assetId": 11,
+   "set": "tuning",
+   "role": "normal",
+   "group": null,
+   "component": "Normal period",
+   "description": "",
+   "targets": 4,
+   "alert": {
+    "time": "2023-09-09 22:40:00",
+    "sensor": "Generator bearing (NDE) temperature",
+    "component": "Generator bearing",
+    "lead_days_to_end": null,
+    "before_event_start": false
+   },
+   "alarm": null
+  },
+  {
+   "key": "A13",
+   "farm": "A",
+   "eventId": 13,
+   "assetId": 21,
+   "set": "tuning",
+   "role": "normal",
+   "group": null,
+   "component": "Normal period",
+   "description": "",
+   "targets": 4,
+   "alert": {
+    "time": "2023-05-07 20:10:00",
+    "sensor": "Generator bearing (DE) temperature",
+    "component": "Generator bearing",
+    "lead_days_to_end": null,
+    "before_event_start": false
+   },
+   "alarm": null
+  },
+  {
+   "key": "A24",
+   "farm": "A",
+   "eventId": 24,
+   "assetId": 0,
+   "set": "tuning",
+   "role": "normal",
+   "group": null,
+   "component": "Normal period",
+   "description": "",
+   "targets": 4,
+   "alert": {
+    "time": "2023-05-07 17:30:00",
+    "sensor": "Generator bearing (NDE) temperature",
+    "component": "Generator bearing",
+    "lead_days_to_end": null,
+    "before_event_start": false
+   },
+   "alarm": null
+  },
+  {
+   "key": "A3",
+   "farm": "A",
+   "eventId": 3,
+   "assetId": 10,
+   "set": "tuning",
+   "role": "normal",
+   "group": null,
+   "component": "Normal period",
+   "description": "",
+   "targets": 4,
+   "alert": null,
+   "alarm": null
+  },
+  {
+   "key": "A17",
+   "farm": "A",
+   "eventId": 17,
+   "assetId": 10,
+   "set": "tuning",
+   "role": "normal",
+   "group": null,
+   "component": "Normal period",
+   "description": "",
+   "targets": 4,
+   "alert": null,
+   "alarm": null
+  },
+  {
+   "key": "A38",
+   "farm": "A",
+   "eventId": 38,
+   "assetId": 13,
+   "set": "tuning",
+   "role": "normal",
+   "group": null,
+   "component": "Normal period",
+   "description": "",
+   "targets": 4,
+   "alert": {
+    "time": "2023-07-02 15:10:00",
+    "sensor": "Generator bearing (DE) temperature",
+    "component": "Generator bearing",
+    "lead_days_to_end": null,
+    "before_event_start": false
+   },
+   "alarm": null
+  },
+  {
+   "key": "A71",
+   "farm": "A",
+   "eventId": 71,
+   "assetId": 0,
+   "set": "tuning",
+   "role": "normal",
+   "group": null,
+   "component": "Normal period",
+   "description": "",
+   "targets": 4,
+   "alert": {
+    "time": "2023-01-15 04:40:00",
+    "sensor": "Gearbox bearing (HSS) temperature",
+    "component": "Gearbox bearing",
+    "lead_days_to_end": null,
+    "before_event_start": false
+   },
+   "alarm": null
+  },
+  {
+   "key": "A14",
+   "farm": "A",
+   "eventId": 14,
+   "assetId": 13,
+   "set": "tuning",
+   "role": "normal",
+   "group": null,
+   "component": "Normal period",
+   "description": "",
+   "targets": 4,
+   "alert": {
+    "time": "2023-03-06 17:00:00",
+    "sensor": "Generator bearing (DE) temperature",
+    "component": "Generator bearing",
+    "lead_days_to_end": null,
+    "before_event_start": false
+   },
+   "alarm": null
+  },
+  {
+   "key": "A92",
+   "farm": "A",
+   "eventId": 92,
+   "assetId": 11,
+   "set": "tuning",
+   "role": "normal",
+   "group": null,
+   "component": "Normal period",
+   "description": "",
+   "targets": 4,
+   "alert": null,
+   "alarm": null
+  },
+  {
+   "key": "A51",
+   "farm": "A",
+   "eventId": 51,
+   "assetId": 21,
+   "set": "tuning",
+   "role": "fault",
+   "group": "A-T21-gearbox",
+   "component": "Gearbox bearing",
+   "description": "Gearbox bearings damaged",
+   "targets": 4,
+   "alert": null,
+   "alarm": null
+  },
+  {
+   "key": "B34",
+   "farm": "B",
+   "eventId": 34,
+   "assetId": 14,
+   "set": "blind test",
+   "role": "contrast",
+   "group": null,
+   "component": "Other fault",
+   "description": "high temperature in transformer cell",
+   "targets": 10,
+   "alert": {
+    "time": "2023-08-25 21:10:00",
+    "sensor": "Generator bearing 2 temperature",
+    "component": "Generator bearing",
+    "lead_days_to_end": 20.1,
+    "before_event_start": false
+   },
+   "alarm": null
+  },
+  {
+   "key": "B7",
+   "farm": "B",
+   "eventId": 7,
+   "assetId": 13,
+   "set": "blind test",
+   "role": "contrast",
+   "group": null,
+   "component": "Other fault",
+   "description": "high temperature in transformer cell",
+   "targets": 10,
+   "alert": {
+    "time": "2023-07-20 12:20:00",
+    "sensor": "Rotor bearing 1 temperature",
+    "component": "Main/rotor bearing",
+    "lead_days_to_end": 11.5,
+    "before_event_start": false
+   },
+   "alarm": null
+  },
+  {
+   "key": "B53",
+   "farm": "B",
+   "eventId": 53,
+   "assetId": 6,
+   "set": "blind test",
+   "role": "fault",
+   "group": null,
+   "component": "Main/rotor bearing",
+   "description": "Rotor Bearing 2 - Damage",
+   "targets": 10,
+   "alert": {
+    "time": "2024-01-03 05:20:00",
+    "sensor": "Rotor bearing 2 temperature",
+    "component": "Main/rotor bearing",
+    "lead_days_to_end": 34.5,
+    "before_event_start": false
+   },
+   "alarm": null
+  },
+  {
+   "key": "B27",
+   "farm": "B",
+   "eventId": 27,
+   "assetId": 7,
+   "set": "blind test",
+   "role": "fault",
+   "group": null,
+   "component": "Main/rotor bearing",
+   "description": "Turbine is stopped due to a main bearing damage",
+   "targets": 10,
+   "alert": {
+    "time": "2023-08-30 10:10:00",
+    "sensor": "Rotor bearing 1 temperature",
+    "component": "Main/rotor bearing",
+    "lead_days_to_end": 62.6,
+    "before_event_start": true
+   },
+   "alarm": {
+    "time": "2023-09-27 05:50:00",
+    "sensor": "Generator bearing 1 temperature",
+    "component": "Generator bearing",
+    "lead_days_to_end": 34.8,
+    "before_event_start": false
+   }
+  },
+  {
+   "key": "B19",
+   "farm": "B",
+   "eventId": 19,
+   "assetId": 11,
+   "set": "blind test",
+   "role": "contrast",
+   "group": null,
+   "component": "Other fault",
+   "description": "high temperature in transformer cell",
+   "targets": 10,
+   "alert": {
+    "time": "2023-02-12 17:40:00",
+    "sensor": "Generator bearing 1 temperature",
+    "component": "Generator bearing",
+    "lead_days_to_end": 10.3,
+    "before_event_start": false
+   },
+   "alarm": null
+  },
+  {
+   "key": "B77",
+   "farm": "B",
+   "eventId": 77,
+   "assetId": 12,
+   "set": "blind test",
+   "role": "fault",
+   "group": null,
+   "component": "Main/rotor bearing",
+   "description": "Turbine is in standstill since 01.08 due to rotorbearing damage.",
+   "targets": 10,
+   "alert": {
+    "time": "2023-06-13 23:40:00",
+    "sensor": "Generator bearing 1 temperature",
+    "component": "Generator bearing",
+    "lead_days_to_end": 47.0,
+    "before_event_start": false
+   },
+   "alarm": null
+  },
+  {
+   "key": "B83",
+   "farm": "B",
+   "eventId": 83,
+   "assetId": 2,
+   "set": "blind test",
+   "role": "normal",
+   "group": null,
+   "component": "Normal period",
+   "description": "",
+   "targets": 10,
+   "alert": {
+    "time": "2023-06-29 20:50:00",
+    "sensor": "Generator bearing 1 temperature",
+    "component": "Generator bearing",
+    "lead_days_to_end": null,
+    "before_event_start": false
+   },
+   "alarm": {
+    "time": "2023-08-13 15:10:00",
+    "sensor": "Generator bearing 2 temperature",
+    "component": "Generator bearing",
+    "lead_days_to_end": null,
+    "before_event_start": false
+   }
+  },
+  {
+   "key": "B52",
+   "farm": "B",
+   "eventId": 52,
+   "assetId": 14,
+   "set": "blind test",
+   "role": "normal",
+   "group": null,
+   "component": "Normal period",
+   "description": "",
+   "targets": 10,
+   "alert": null,
+   "alarm": null
+  },
+  {
+   "key": "B21",
+   "farm": "B",
+   "eventId": 21,
+   "assetId": 0,
+   "set": "blind test",
+   "role": "normal",
+   "group": null,
+   "component": "Normal period",
+   "description": "",
+   "targets": 10,
+   "alert": {
+    "time": "2023-09-28 06:40:00",
+    "sensor": "Gearbox bearing 3 temperature",
+    "component": "Gearbox bearing",
+    "lead_days_to_end": null,
+    "before_event_start": false
+   },
+   "alarm": null
+  },
+  {
+   "key": "B2",
+   "farm": "B",
+   "eventId": 2,
+   "assetId": 13,
+   "set": "blind test",
+   "role": "normal",
+   "group": null,
+   "component": "Normal period",
+   "description": "",
+   "targets": 10,
+   "alert": {
+    "time": "2023-08-10 20:50:00",
+    "sensor": "Generator bearing 1 temperature",
+    "component": "Generator bearing",
+    "lead_days_to_end": null,
+    "before_event_start": false
+   },
+   "alarm": {
+    "time": "2023-08-15 02:30:00",
+    "sensor": "Generator bearing 1 temperature",
+    "component": "Generator bearing",
+    "lead_days_to_end": null,
+    "before_event_start": false
+   }
+  },
+  {
+   "key": "B23",
+   "farm": "B",
+   "eventId": 23,
+   "assetId": 6,
+   "set": "blind test",
+   "role": "normal",
+   "group": null,
+   "component": "Normal period",
+   "description": "",
+   "targets": 10,
+   "alert": {
+    "time": "2023-09-23 12:40:00",
+    "sensor": "Generator bearing 1 temperature",
+    "component": "Generator bearing",
+    "lead_days_to_end": null,
+    "before_event_start": false
+   },
+   "alarm": null
+  },
+  {
+   "key": "B87",
+   "farm": "B",
+   "eventId": 87,
+   "assetId": 7,
+   "set": "blind test",
+   "role": "normal",
+   "group": null,
+   "component": "Normal period",
+   "description": "",
+   "targets": 10,
+   "alert": {
+    "time": "2023-09-20 21:10:00",
+    "sensor": "Rotor bearing 1 temperature",
+    "component": "Main/rotor bearing",
+    "lead_days_to_end": null,
+    "before_event_start": false
+   },
+   "alarm": {
+    "time": "2023-09-27 05:50:00",
+    "sensor": "Generator bearing 1 temperature",
+    "component": "Generator bearing",
+    "lead_days_to_end": null,
+    "before_event_start": false
+   }
+  },
+  {
+   "key": "B74",
+   "farm": "B",
+   "eventId": 74,
+   "assetId": 11,
+   "set": "blind test",
+   "role": "normal",
+   "group": null,
+   "component": "Normal period",
+   "description": "",
+   "targets": 10,
+   "alert": {
+    "time": "2023-01-09 22:40:00",
+    "sensor": "Rotor bearing 2 temperature",
+    "component": "Main/rotor bearing",
+    "lead_days_to_end": null,
+    "before_event_start": false
+   },
+   "alarm": null
+  },
+  {
+   "key": "B86",
+   "farm": "B",
+   "eventId": 86,
+   "assetId": 12,
+   "set": "blind test",
+   "role": "normal",
+   "group": null,
+   "component": "Normal period",
+   "description": "",
+   "targets": 10,
+   "alert": null,
+   "alarm": null
+  },
+  {
+   "key": "B82",
+   "farm": "B",
+   "eventId": 82,
+   "assetId": 5,
+   "set": "blind test",
+   "role": "normal",
+   "group": null,
+   "component": "Normal period",
+   "description": "",
+   "targets": 10,
+   "alert": null,
+   "alarm": null
+  },
+  {
+   "key": "C12",
+   "farm": "C",
+   "eventId": 12,
+   "assetId": 2,
+   "set": "blind test",
+   "role": "fault",
+   "group": null,
+   "component": "Gear oil system",
+   "description": "10115 : Oil level error, two-pump mode + Oil Leakage Gear Oil Supply + 12019: Rotor brake B cannot be closed + P20_yaw carbon brush damaged",
+   "targets": 10,
+   "alert": {
+    "time": "2023-06-27 20:20:00",
+    "sensor": "Gearbox oil level",
+    "component": "Gear oil system",
+    "lead_days_to_end": 21.8,
+    "before_event_start": false
+   },
+   "alarm": null
+  },
+  {
+   "key": "C39",
+   "farm": "C",
+   "eventId": 39,
+   "assetId": 52,
+   "set": "blind test",
+   "role": "fault",
+   "group": null,
+   "component": "Gear oil system",
+   "description": "15004 : Safety chain relay open + 93005 : Gear oil cooler bypass valve",
+   "targets": 10,
+   "alert": {
+    "time": "2023-10-19 06:20:00",
+    "sensor": "Gear oil pump B motor current",
+    "component": "Gear oil system",
+    "lead_days_to_end": 5.4,
+    "before_event_start": true
+   },
+   "alarm": null
+  },
+  {
+   "key": "C49",
+   "farm": "C",
+   "eventId": 49,
+   "assetId": 33,
+   "set": "blind test",
+   "role": "fault",
+   "group": null,
+   "component": "Gear oil system",
+   "description": "Failure 2023-04-05 03:30 - defective coupling between gear oil pump and motor",
+   "targets": 10,
+   "alert": {
+    "time": "2023-03-31 13:30:00",
+    "sensor": "Gear oil pump C motor current",
+    "component": "Gear oil system",
+    "lead_days_to_end": 4.6,
+    "before_event_start": true
+   },
+   "alarm": null
+  },
+  {
+   "key": "C36",
+   "farm": "C",
+   "eventId": 36,
+   "assetId": 2,
+   "set": "blind test",
+   "role": "normal",
+   "group": null,
+   "component": "Normal period",
+   "description": "",
+   "targets": 10,
+   "alert": {
+    "time": "2023-08-27 06:30:00",
+    "sensor": "Gear oil pump B motor current",
+    "component": "Gear oil system",
+    "lead_days_to_end": null,
+    "before_event_start": false
+   },
+   "alarm": null
+  },
+  {
+   "key": "C54",
+   "farm": "C",
+   "eventId": 54,
+   "assetId": 52,
+   "set": "blind test",
+   "role": "normal",
+   "group": null,
+   "component": "Normal period",
+   "description": "",
+   "targets": 10,
+   "alert": {
+    "time": "2023-02-01 10:50:00",
+    "sensor": "Gear oil pump A motor current",
+    "component": "Gear oil system",
+    "lead_days_to_end": null,
+    "before_event_start": false
+   },
+   "alarm": null
+  },
+  {
+   "key": "C41",
+   "farm": "C",
+   "eventId": 41,
+   "assetId": 33,
+   "set": "blind test",
+   "role": "normal",
+   "group": null,
+   "component": "Normal period",
+   "description": "",
+   "targets": 10,
+   "alert": {
+    "time": "2023-01-15 13:00:00",
+    "sensor": "Gear oil pump A motor current",
+    "component": "Gear oil system",
+    "lead_days_to_end": null,
+    "before_event_start": false
+   },
+   "alarm": {
+    "time": "2023-01-18 11:00:00",
+    "sensor": "Gear oil pump A motor current",
+    "component": "Gear oil system",
+    "lead_days_to_end": null,
+    "before_event_start": false
+   }
+  },
+  {
+   "key": "C88",
+   "farm": "C",
+   "eventId": 88,
+   "assetId": 55,
+   "set": "blind test",
+   "role": "normal",
+   "group": null,
+   "component": "Normal period",
+   "description": "",
+   "targets": 10,
+   "alert": {
+    "time": "2023-10-04 07:00:00",
+    "sensor": "Gearbox oil level",
+    "component": "Gear oil system",
+    "lead_days_to_end": null,
+    "before_event_start": false
+   },
+   "alarm": {
+    "time": "2023-10-06 19:10:00",
+    "sensor": "Gearbox oil level",
+    "component": "Gear oil system",
+    "lead_days_to_end": null,
+    "before_event_start": false
+   }
+  }
+ ]
+}

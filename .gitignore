@@ -27,6 +27,6 @@ dist-ssr
 .env.local
 
 # Model pipeline
-data/
+/data/
 model/.venv/
 __pycache__/
