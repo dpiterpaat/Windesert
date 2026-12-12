@@ -69,3 +69,7 @@ The components in src/components/ui use `@base-ui/react` (style "base-nova"). Mo
 - For a link that looks like a button, use `<Link className={buttonVariants({ variant: "outline" })}>`.
 - `DropdownMenuLabel` must sit inside a `DropdownMenuGroup`.
 - `cn` comes from `@/lib/utils`.
+
+## Model and data handoff
+
+Before you build the model pipeline, connect real data, or change `src/data/types.ts`, read `docs/HANDOFF.md` (scope R1 to R8, data rules, what may and may not be shown). Never commit raw data or NREL files: this repo is public.
