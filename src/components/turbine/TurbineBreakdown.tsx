@@ -8,6 +8,7 @@ import { FAILURE_MODE_LABELS, STATUS_META } from "@/data/turbines";
 import type { Turbine } from "@/data/types";
 import { STATUS_CLASSES, formatPercent, topFailureMode } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { NacelleDiagram } from "./NacelleDiagram";
 import { PARTS, PART_BY_ID, type BreakdownMode, type NacellePart, type PartId } from "./parts";
 
 // three.js is large: load the canvas only when this tab is shown.
@@ -54,7 +55,7 @@ function partFacts(part: NacellePart, turbine: Turbine): Fact[] {
   }
 }
 
-export function TurbineBreakdown({ turbine }: { turbine: Turbine }) {
+export function TurbineBreakdown({ turbine, view }: { turbine: Turbine; view: "3d" | "2d" }) {
   const [hovered, setHovered] = useState<PartId | null>(null);
   const [selected, setSelected] = useState<PartId | null>(null);
   const [mode, setMode] = useState<BreakdownMode>("assembled");
@@ -105,15 +106,18 @@ export function TurbineBreakdown({ turbine }: { turbine: Turbine }) {
         </ToggleGroup>
       </div>
 
-      {/* 3D stage */}
+      {/* Stage: 3D model or 2D SCADA diagram */}
       <section
-        aria-label={`3D model of the nacelle of ${turbine.name}`}
+        aria-label={`${view === "3d" ? "3D model" : "2D diagram"} of the nacelle of ${turbine.name}`}
         style={{ "--enter-delay": "80ms" } as CSSProperties}
         className={cn(
-          "enter-up relative h-[360px] overflow-hidden rounded-2xl border border-border bg-surface sm:h-[500px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[620px]",
+          "enter-up relative overflow-hidden rounded-2xl border border-border bg-surface lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[620px]",
+          view === "3d" ? "h-[360px] sm:h-[500px]" : "flex flex-col",
           hovered && "cursor-pointer",
         )}
       >
+        {view === "3d" ? (
+          <>
         {/* Backdrop: soft accent glow and a thin arc, as in the reference */}
         <div
           aria-hidden
@@ -134,15 +138,30 @@ export function TurbineBreakdown({ turbine }: { turbine: Turbine }) {
             onSelect={select}
           />
         </Suspense>
+          </>
+        ) : (
+          <NacelleDiagram
+            turbine={turbine}
+            focus={focus}
+            mode={mode}
+            reducedMotion={reducedMotion}
+            onHover={setHovered}
+            onSelect={select}
+          />
+        )}
         {/* Desktop: details float in the stage so they stay in view while you hover */}
         {focusPart ? (
           <PartDetail
             part={focusPart}
             turbine={turbine}
-            className="absolute bottom-3 left-3 hidden w-[320px] bg-background/80 backdrop-blur-md lg:flex"
+            className={cn("absolute left-3 hidden w-[320px] bg-background/80 backdrop-blur-md lg:flex", view === "3d" ? "bottom-3" : "bottom-11")}
           />
-        ) : (
-          <p className="pointer-events-none absolute bottom-3 left-4 flex items-center gap-3 text-[11px] text-muted-foreground">
+        ) : view === "2d" ? null : (
+          <p
+            className={cn(
+              "pointer-events-none absolute bottom-3 left-4 flex items-center gap-3 text-[11px] text-muted-foreground",
+            )}
+          >
             <span className="flex items-center gap-1">
               <Hand className="size-3.5" strokeWidth={1.75} /> Drag to turn
             </span>

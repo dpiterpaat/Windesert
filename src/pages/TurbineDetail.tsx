@@ -62,13 +62,15 @@ export default function TurbineDetail() {
                 <TabsTrigger value="3d" className="px-3">
                   <Box strokeWidth={1.75} /> 3D model
                 </TabsTrigger>
-                <TabsTrigger value="2d" disabled className="px-3">
+                <TabsTrigger value="2d" className="px-3">
                   <PenTool strokeWidth={1.75} /> 2D diagram
-                  <span className="text-[10px] text-muted-foreground">Soon</span>
                 </TabsTrigger>
               </TabsList>
               <TabsContent value="3d">
-                <TurbineBreakdown turbine={turbine} />
+                <TurbineBreakdown turbine={turbine} view="3d" />
+              </TabsContent>
+              <TabsContent value="2d">
+                <TurbineBreakdown turbine={turbine} view="2d" />
               </TabsContent>
             </Tabs>
           </>
