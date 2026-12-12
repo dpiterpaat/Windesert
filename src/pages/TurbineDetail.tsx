@@ -4,17 +4,19 @@ import { AppShell } from "@/components/layout/AppShell";
 import { buttonVariants } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { MaintenanceIntervals } from "@/components/turbine/MaintenanceIntervals";
+import { VibrationCheck } from "@/components/turbine/VibrationCheck";
 import { TurbineBreakdown } from "@/components/turbine/TurbineBreakdown";
 import { FAILURE_MODE_LABELS, STATUS_META, getTurbine } from "@/data/turbines";
 import type { Turbine } from "@/data/types";
 import {
   ALARM_PRIORITY,
-  NEXT_ACTION,
   STATUS_CLASSES,
+  alarmComponent,
   formatDays,
   formatPercent,
   formatShortDate,
   isAlarm,
+  nextAction,
   topFailureMode,
 } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -42,18 +44,21 @@ function AlarmBanner({ turbine }: { turbine: Turbine }) {
             <span className={cn("rounded-sm px-1.5 py-0.5 font-mono text-[11px] font-bold text-background", c.bg)}>
               {priority.code} {priority.label.toUpperCase()}
             </span>
-            <span className="text-base font-semibold">{NEXT_ACTION[turbine.status]}</span>
+            <span className="text-base font-semibold">{nextAction(turbine)}</span>
           </div>
           <p className="text-sm text-pretty text-muted-foreground">
-            {turbine.diagnosis} Most likely cause: {FAILURE_MODE_LABELS[top.mode].toLowerCase()} (
-            {formatPercent(top.probability)}).
+            {turbine.diagnosis}
+            {/* The vibration model does not name a failure mode, so the mock one is not shown with it. */}
+            {!turbine.vibrationCheck &&
+              ` Most likely cause: ${FAILURE_MODE_LABELS[top.mode].toLowerCase()} (${formatPercent(top.probability)}).`}
           </p>
         </div>
         <dl className="flex shrink-0 gap-6">
           <div>
             <dt className="text-[10px] tracking-wider text-muted-foreground uppercase">Remaining life</dt>
             <dd className={cn("font-mono text-xl font-bold tabular-nums", c.text)}>
-              {formatDays(turbine.remainingUsefulLifeDays)}
+              {/* The vibration model has no history, so it gives no remaining life. */}
+              {turbine.vibrationCheck ? "n/a" : formatDays(turbine.remainingUsefulLifeDays)}
             </dd>
           </div>
           <div>
@@ -101,7 +106,11 @@ export default function TurbineDetail() {
                     <dd
                       className={cn(
                         "mt-0.5 font-mono text-lg font-semibold tabular-nums",
-                        i < 3 && isAlarm(turbine) && STATUS_CLASSES[turbine.status].text,
+                        // The first three tiles are main bearing values: colored only for a main bearing alarm.
+                        i < 3 &&
+                          isAlarm(turbine) &&
+                          alarmComponent(turbine) === "main-bearing" &&
+                          STATUS_CLASSES[turbine.status].text,
                       )}
                     >
                       {value}
@@ -110,6 +119,8 @@ export default function TurbineDetail() {
                 ))}
               </dl>
             </header>
+
+            <VibrationCheck turbine={turbine} />
 
             <MaintenanceIntervals turbine={turbine} />
 

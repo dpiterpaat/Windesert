@@ -1,4 +1,4 @@
-import type { FailureModeId, HealthStatus, Turbine } from "@/data/types";
+import type { ComponentId, FailureModeId, HealthStatus, Turbine } from "@/data/types";
 
 export const STATUS_ORDER: HealthStatus[] = ["critical", "warning", "monitor", "healthy"];
 
@@ -66,6 +66,13 @@ export const NEXT_ACTION: Record<HealthStatus, string> = {
   monitor: "Regrease and take oil sample",
   healthy: "Routine service",
 };
+
+/** The component the turbine's status refers to: the gearbox when the vibration model set it. */
+export const alarmComponent = (t: Turbine): ComponentId => (t.vibrationCheck ? "gearbox" : "main-bearing");
+
+/** Recommended next action: the vibration model's when it set the status, else the main bearing action. */
+export const nextAction = (t: Turbine): string =>
+  t.vibrationCheck ? (t.vibrationCheck.action ?? NEXT_ACTION.healthy) : NEXT_ACTION[t.status];
 
 /** Only these statuses raise an alarm. Healthy and monitor are "normal" for the operator. */
 export const isAlarm = (t: Turbine) => t.status === "critical" || t.status === "warning";

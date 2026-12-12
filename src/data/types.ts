@@ -74,4 +74,29 @@ export interface Turbine {
   diagnosis: string;
   /** Manufacturer schedule vs the model's recommended next date, one entry per task */
   maintenanceIntervals: MaintenanceInterval[];
+  /** Set when the gearbox vibration model scored this turbine. It then sets `status` and `diagnosis`. */
+  vibrationCheck?: VibrationCheck;
+}
+
+// ---- Gearbox vibration model output (model/vibration/turbines.py). Optional so mock data still type-checks. ----
+
+export type VibrationDetector = "q" | "t2" | "sofm" | "fused";
+
+/** Result of the gearbox failure detection model for one turbine, from one real recording. */
+export interface VibrationCheck {
+  /** NREL GRC recording the turbine was scored on, e.g. "D4" */
+  recording: string;
+  /** Which test gearbox the recording comes from (the ground truth) */
+  recordingFrom: "healthy" | "damaged";
+  /** Cross-validation fold whose model did not see this recording in training */
+  heldOutFold: number;
+  seconds: number;
+  status: HealthStatus;
+  /** Share of seconds in alarm per detector, 0 to 1 */
+  share: Record<VibrationDetector, number>;
+  /** Longest run of consecutive seconds in alarm per detector */
+  longestRunS: Record<VibrationDetector, number>;
+  diagnosis: string;
+  /** Recommended action, null when no action is needed */
+  action: string | null;
 }

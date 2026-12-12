@@ -3,6 +3,7 @@ import { useState, type ReactNode, type Ref } from "react";
 import { FAILURE_MODE_LABELS, STATUS_META } from "@/data/turbines";
 import type { Turbine } from "@/data/types";
 import { cn } from "@/lib/utils";
+import { alarmComponent, formatPercent } from "@/lib/format";
 import { STATUS_DOT, STATUS_TEXT } from "./status-classes";
 
 interface TurbineTooltipProps {
@@ -56,11 +57,24 @@ export function TurbineTooltip({ turbine, ref }: TurbineTooltipProps) {
 
           <dl className="mt-2.5 space-y-1.5 border-t border-border pt-2.5">
             <Row label="Main bearing health">
-              <span className={cn("font-mono font-medium tabular-nums", STATUS_TEXT[t.status])}>
+              <span
+                className={cn(
+                  "font-mono font-medium tabular-nums",
+                  alarmComponent(t) === "main-bearing" && STATUS_TEXT[t.status],
+                )}
+              >
                 {t.bearingHealth}
               </span>
               <span className="font-mono text-muted-foreground tabular-nums">/100</span>
             </Row>
+            {t.vibrationCheck && (
+              <Row label="Gearbox vibration (model)">
+                <span className={cn("font-medium", STATUS_TEXT[t.status])}>{STATUS_META[t.status].label}</span>{" "}
+                <span className="font-mono text-muted-foreground tabular-nums">
+                  {formatPercent(t.vibrationCheck.share.fused)} in alarm
+                </span>
+              </Row>
+            )}
             <Row label="Remaining useful life">
               <span className="font-mono tabular-nums">{t.remainingUsefulLifeDays.toLocaleString("en-US")}</span>
               <span className="text-muted-foreground"> days</span>

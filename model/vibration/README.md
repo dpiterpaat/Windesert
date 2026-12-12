@@ -36,6 +36,20 @@ model/.venv/bin/python model/vibration/turbines.py                             #
 `model/.venv/` and `data/` are the same folders as the CARE pipeline on branch
 `jacobgrimelton/model-pipeline` uses, so both pipelines share one environment and one data folder.
 
+## Check against the data repo (run 12 Dec 2026)
+
+`check_port.py` **fails its own criterion** (alarm shares within 0.02). It was set before the first run
+and has not been loosened:
+- Same outcome per recording: 40 of 40 file-level alarms agree, and the counts are identical (10 of 10
+  damaged and 0 of 10 healthy alarm, with both input sets).
+- The shares differ by up to 0.05 (healthy H1, H7, H9; blend test at 1–5 % damaged power: 0.158 vs 0.140,
+  0.522 vs 0.507, 0.910 vs 0.888). The T² ratio medians differ by up to 51 %.
+- Why: the code is identical apart from paths, and so are the library versions. Here the results are the
+  same with 1 or 8 threads. But training is very sensitive to rounding: noise of 1e-12 (relative) in the
+  inputs alone moves the T² shares by up to 0.033 and the T² medians by 35–90 %, with no file-level alarm
+  changing. The data repo's tables were made on another machine. So the shares are only reproducible to
+  a few seconds of 60; the file-level result is robust.
+
 ## The app turbines
 
 `app_turbines.json` assigns one real recording to each demo turbine (wt-01 H1, wt-02 H5, wt-03 D4,
@@ -49,3 +63,8 @@ the cross-validation fold model that did not see it in training.
 | healthy | no detector in alarm for 10 s in a row |
 
 `warning` is not used: the model gives alarm or no alarm.
+
+Result (12 Dec 2026): wt-01 (H1) healthy, wt-02 (H5) healthy, wt-03 (D4) critical, wt-04 (D9) critical:
+4 of 4 match the gearbox the recording comes from. Every detector is at 0 % or 100 % of the 60 s, so the
+rounding sensitivity above does not change these statuses. The mock statuses were healthy, monitor,
+warning and critical, so wt-02 moves from monitor to healthy and wt-03 from warning to critical.

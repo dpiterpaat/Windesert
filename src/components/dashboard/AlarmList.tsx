@@ -3,11 +3,11 @@ import { ChevronRight, CircleCheck } from "lucide-react";
 import type { Turbine } from "@/data/types";
 import {
   ALARM_PRIORITY,
-  NEXT_ACTION,
   STATUS_CLASSES,
   activeAlarms,
   formatDays,
   formatShortDate,
+  nextAction,
 } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -59,9 +59,10 @@ export function AlarmList({ turbines, className }: { turbines: Turbine[]; classN
                     </div>
                     <p className="line-clamp-2 text-xs text-pretty text-muted-foreground">{t.diagnosis}</p>
                     <p className="flex flex-wrap gap-x-3 text-xs">
-                      <span className={cn("font-medium", c.text)}>{NEXT_ACTION[t.status]}</span>
+                      <span className={cn("font-medium", c.text)}>{nextAction(t)}</span>
                       <span className="font-mono text-muted-foreground tabular-nums">
-                        RUL {formatDays(t.remainingUsefulLifeDays)} · due {formatShortDate(t.nextMaintenance)}
+                        RUL {t.vibrationCheck ? "n/a" : formatDays(t.remainingUsefulLifeDays)} · due{" "}
+                        {formatShortDate(t.nextMaintenance)}
                       </span>
                     </p>
                   </div>

@@ -5,6 +5,7 @@ import type {
   Turbine,
   TrendPoint,
 } from "./types";
+import { applyVibrationCheck } from "./vibration";
 
 // MOCK DATA for the demo. Made-up wind farm, made-up positions.
 // Replace with real model output when the dataset is ready (same shape, see types.ts).
@@ -84,7 +85,7 @@ const intervals = (
     };
   });
 
-export const turbines: Turbine[] = [
+const mockTurbines: Turbine[] = [
   {
     id: "wt-01",
     name: "WT-01 North Ridge",
@@ -213,5 +214,9 @@ export const turbines: Turbine[] = [
     }),
   },
 ];
+
+// The gearbox vibration model (src/data/vibration.ts) sets status and diagnosis of the turbines it
+// scored. The other fields stay mock.
+export const turbines: Turbine[] = mockTurbines.map(applyVibrationCheck);
 
 export const getTurbine = (id: string) => turbines.find((t) => t.id === id);

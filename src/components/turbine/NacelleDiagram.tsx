@@ -4,6 +4,7 @@
 import { useLayoutEffect, useRef, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import type { HealthStatus, Turbine } from "@/data/types";
 import { STATUS_META } from "@/data/turbines";
+import { alarmComponent, formatPercent } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { BreakdownMode, PartId } from "./parts";
 
@@ -59,7 +60,11 @@ export function NacelleDiagram({
     const el = scroller.current;
     if (el) el.scrollLeft = el.scrollWidth;
   }, []);
-  const bearingAlarm = ABNORMAL.includes(turbine.status);
+  // The status belongs to the gearbox when the vibration model set it, else to the main bearing.
+  const abnormal = ABNORMAL.includes(turbine.status);
+  const bearingAlarm = abnormal && alarmComponent(turbine) === "main-bearing";
+  const gearboxAlarm = abnormal && alarmComponent(turbine) === "gearbox";
+  const vibration = turbine.vibrationCheck;
 
   /** Style for a moving, dimmable group */
   const groupStyle = (key: keyof typeof EXPLODE, partId: PartId | null): CSSProperties => {
@@ -111,7 +116,7 @@ export function NacelleDiagram({
         <span>
           {turbine.powerOutputMW.toFixed(1)} MW · {turbine.windSpeedMS.toFixed(1)} m/s
         </span>
-        {bearingAlarm ? (
+        {abnormal ? (
           <span
             className={cn(
               "ml-auto flex items-center gap-1.5 rounded-sm border px-1.5 py-0.5",
@@ -121,7 +126,7 @@ export function NacelleDiagram({
             )}
           >
             <AlarmGlyph className="size-2.5" />
-            ALM MB-VT {STATUS_META[turbine.status].label}
+            ALM {gearboxAlarm ? "GB-VT" : "MB-VT"} {STATUS_META[turbine.status].label}
           </span>
         ) : (
           <span className="ml-auto">No active alarms</span>
@@ -195,7 +200,7 @@ export function NacelleDiagram({
         <g style={groupStyle("gearbox", "gearbox")} {...partProps("gearbox")}>
           <polygon
             points="400,165 540,165 560,185 560,310 540,330 400,330 380,310 380,185"
-            className={shape("gearbox")}
+            className={cn(shape("gearbox"), gearboxAlarm && focus !== "gearbox" && STATUS_STROKE[turbine.status])}
           />
           <circle cx={470} cy={250} r={50} className={detail("gearbox")} />
           <circle cx={470} cy={250} r={14} className={detail("gearbox")} />
@@ -210,8 +215,19 @@ export function NacelleDiagram({
           ))}
           <rect x={400} y={330} width={24} height={10} className={shape("gearbox")} />
           <rect x={516} y={330} width={24} height={10} className={shape("gearbox")} />
-          <Instrument x={470} y={140} code="VT" to={[470, 165]} />
-          <DataBlock x={420} y={20} tag="GB-VT" value="n/a" muted bubble={[470, 128]} />
+          <Instrument x={470} y={140} code="VT" to={[470, 165]} alarm={gearboxAlarm ? turbine.status : undefined} />
+          {vibration ? (
+            <DataBlock
+              x={420}
+              y={20}
+              tag="GB-VT"
+              value={`${formatPercent(vibration.share.fused)} alarm`}
+              bubble={[470, 128]}
+              status={gearboxAlarm ? turbine.status : undefined}
+            />
+          ) : (
+            <DataBlock x={420} y={20} tag="GB-VT" value="n/a" muted bubble={[470, 128]} />
+          )}
           <EquipmentTag x={440} letter="C" name="Gearbox" anchor={[440, 340]} active={focus === "gearbox"} />
         </g>
 

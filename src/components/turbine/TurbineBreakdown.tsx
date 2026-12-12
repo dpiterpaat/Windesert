@@ -6,7 +6,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { usePrefersReducedMotion } from "@/components/map/hooks";
 import { FAILURE_MODE_LABELS, STATUS_META } from "@/data/turbines";
 import type { Turbine } from "@/data/types";
-import { STATUS_CLASSES, formatPercent, topFailureMode } from "@/lib/format";
+import { STATUS_CLASSES, alarmComponent, formatPercent, topFailureMode } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { NacelleDiagram } from "./NacelleDiagram";
 import { PARTS, PART_BY_ID, type BreakdownMode, type NacellePart, type PartId } from "./parts";
@@ -30,7 +30,7 @@ function partFacts(part: NacellePart, turbine: Turbine): Fact[] {
         {
           label: "Health index",
           value: `${turbine.bearingHealth}/100`,
-          className: STATUS_CLASSES[turbine.status].text,
+          className: alarmComponent(turbine) === "main-bearing" ? STATUS_CLASSES[turbine.status].text : undefined,
         },
         { label: "Temperature", value: `${turbine.bearingTemperatureC.toFixed(1)} °C` },
         { label: "Vibration", value: `${turbine.vibrationRmsMmS.toFixed(1)} mm/s` },
@@ -43,8 +43,20 @@ function partFacts(part: NacellePart, turbine: Turbine): Fact[] {
     }
     case "main-shaft":
       return [{ label: "Rotor", value: turbine.operating ? "Turning" : "Stopped" }];
-    case "gearbox":
-      return [{ label: "Input to output", value: "about 1 : 100" }];
+    case "gearbox": {
+      const check = turbine.vibrationCheck;
+      const ratio = { label: "Input to output", value: "about 1 : 100" };
+      if (!check) return [ratio];
+      return [
+        {
+          label: "Vibration model",
+          value: STATUS_META[check.status].label,
+          className: STATUS_CLASSES[check.status].text,
+        },
+        { label: "Fused alarm", value: `${formatPercent(check.share.fused)} of ${check.seconds} s` },
+        ratio,
+      ];
+    }
     case "generator":
       return [
         {
@@ -132,7 +144,7 @@ export function TurbineBreakdown({ turbine, view }: { turbine: Turbine; view: "3
             focus={focus}
             selected={selected}
             mode={mode}
-            status={turbine.status}
+            status={alarmComponent(turbine) === "main-bearing" ? turbine.status : "healthy"}
             reducedMotion={reducedMotion}
             onHover={setHovered}
             onSelect={select}
@@ -249,7 +261,7 @@ function PartDetail({
     );
   }
 
-  const isBearing = part.id === "main-bearing";
+  const showsStatus = part.id === alarmComponent(turbine);
   return (
     <section
       aria-live="polite"
@@ -262,7 +274,7 @@ function PartDetail({
       <header className="flex items-center gap-2">
         <span className="font-mono text-[11px] text-primary">{part.letter}</span>
         <h3 className="text-sm font-medium">{part.name}</h3>
-        {isBearing && (
+        {showsStatus && (
           <span
             className={cn(
               "ml-auto rounded-full border px-2 py-0.5 text-[11px] font-medium",
