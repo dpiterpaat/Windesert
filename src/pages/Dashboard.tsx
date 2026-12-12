@@ -1,12 +1,15 @@
 import { useNavigate } from "react-router-dom";
-import { FailureModesPanel } from "@/components/dashboard/FailureModesPanel";
 import { FleetStatusPanel } from "@/components/dashboard/FleetStatusPanel";
-import { HealthTrendPanel } from "@/components/dashboard/HealthTrendPanel";
-import { MaintenancePanel } from "@/components/dashboard/MaintenancePanel";
 import { MapHeader } from "@/components/dashboard/MapHeader";
 import { AppShell } from "@/components/layout/AppShell";
 import { TurbineMap } from "@/components/map/TurbineMap";
-import { turbines } from "@/data/turbines";
+import { CasesPanel } from "@/components/results/CasesPanel";
+import { ResultsPanel } from "@/components/results/ResultsPanel";
+import { caseTurbines } from "@/data/cases";
+
+// Real CARE case studies replace the mock farm. The health trend and failure-mode panels are hidden:
+// the data has no failure-mode labels, vibration or remaining-life numbers.
+const turbines = caseTurbines;
 
 export default function Dashboard() {
   const navigate = useNavigate();
@@ -21,18 +24,21 @@ export default function Dashboard() {
             onSelect={(t) => navigate(`/turbines/${t.id}`)}
           />
           <MapHeader turbines={turbines} className="absolute inset-x-3 top-3 z-10" />
+          <p className="pointer-events-none absolute bottom-8 left-3 z-10 max-w-[70%] rounded-md bg-background/75 px-2 py-1 text-[11px] text-muted-foreground backdrop-blur-md">
+            Layout illustrative. CARE data is anonymised, so real locations are unknown.
+          </p>
         </section>
 
-        {/* Overview cards: the remaining 30% */}
         <section
           aria-label="Fleet overview"
-          className="grid flex-1 grid-cols-1 gap-3 p-3 md:grid-cols-2 xl:h-[30svh] xl:min-h-[250px] xl:grid-cols-4 [&>*]:min-h-[220px] xl:[&>*]:min-h-0"
+          className="grid flex-1 grid-cols-1 gap-3 p-3 md:grid-cols-2 [&>*]:min-h-[220px]"
         >
           <FleetStatusPanel turbines={turbines} index={0} />
-          <HealthTrendPanel turbines={turbines} index={1} />
-          <FailureModesPanel turbines={turbines} index={2} />
-          <MaintenancePanel turbines={turbines} index={3} />
+          <CasesPanel turbines={turbines} index={1} />
         </section>
+        <div className="px-3 pb-3">
+          <ResultsPanel />
+        </div>
       </div>
     </AppShell>
   );

@@ -17,9 +17,9 @@ const glass = "pointer-events-auto rounded-xl border border-border bg-background
 
 /** Floating bar over the top of the map. Lets map drags pass through the gaps. */
 export function MapHeader({ turbines, className }: { turbines: Turbine[]; className?: string }) {
-  const output = turbines.reduce((s, t) => s + t.powerOutputMW, 0);
-  const rated = turbines.reduce((s, t) => s + t.ratedPowerMW, 0);
-  const avgHealth = Math.round(turbines.reduce((s, t) => s + t.bearingHealth, 0) / turbines.length);
+  const real = turbines.every((t) => t.caseStudy);
+  const alerts = turbines.filter((t) => t.caseStudy?.alert).length;
+  const faults = turbines.filter((t) => t.caseStudy?.eventLabel === "anomaly").length;
   const critical = turbines.filter((t) => t.status === "critical").length;
   const running = turbines.filter((t) => t.operating).length;
 
@@ -27,20 +27,26 @@ export function MapHeader({ turbines, className }: { turbines: Turbine[]; classN
     <div className={cn("pointer-events-none flex flex-wrap items-start justify-between gap-2", className)}>
       <div className={cn(glass, "flex items-center gap-3 px-3.5 py-2")}>
         <div>
-          <h1 className="text-base leading-tight font-semibold tracking-tight">{WIND_FARM.name}</h1>
+          <h1 className="text-base leading-tight font-semibold tracking-tight">{real ? "Windesert · CARE farm A" : WIND_FARM.name}</h1>
           <p className="text-[11px] text-muted-foreground">
-            Main bearing diagnostics · {running}/{turbines.length} turbines running
+            Gearbox and bearing early warning · {running}/{turbines.length} running at end of data
           </p>
         </div>
-        <span className="rounded-full border border-status-warning/30 bg-status-warning/10 px-2 py-0.5 text-[10px] font-medium text-status-warning">
-          Demo data
-        </span>
+        {real ? (
+          <span className="rounded-full border border-primary/30 bg-primary/10 px-2 py-0.5 text-[10px] font-medium text-primary">
+            CARE to Compare · real SCADA
+          </span>
+        ) : (
+          <span className="rounded-full border border-status-warning/30 bg-status-warning/10 px-2 py-0.5 text-[10px] font-medium text-status-warning">
+            Demo data
+          </span>
+        )}
       </div>
 
       <div className="flex items-start gap-2">
         <div className={cn(glass, "hidden divide-x divide-border px-3.5 py-2 md:flex")}>
-          <Stat label="Output" value={`${output.toFixed(1)} / ${rated.toFixed(1)} MW`} />
-          <Stat label="Avg bearing health" value={`${avgHealth}/100`} />
+          <Stat label="Logged faults" value={String(faults)} />
+          <Stat label="Model alerts" value={String(alerts)} />
           <Stat
             label="Critical"
             value={String(critical)}

@@ -6,7 +6,7 @@ import { Panel } from "./Panel";
 
 export function FleetStatusPanel({ turbines, index }: { turbines: Turbine[]; index?: number }) {
   return (
-    <Panel title="Main bearing status" aside={`${turbines.length} turbines`} index={index}>
+    <Panel title="Model status" aside={`${turbines.length} case studies`} index={index}>
       <ul className="flex h-full flex-col gap-1.5">
         {STATUS_ORDER.map((status) => {
           const count = turbines.filter((t) => t.status === status).length;

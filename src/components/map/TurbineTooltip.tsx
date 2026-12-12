@@ -54,6 +54,15 @@ export function TurbineTooltip({ turbine, ref }: TurbineTooltipProps) {
             {!t.operating && " · Rotor stopped"}
           </p>
 
+          {t.caseStudy ? (
+            <dl className="mt-2.5 space-y-1.5 border-t border-border pt-2.5">
+              <Row label="Logged event">{t.caseStudy.eventDescription}</Row>
+              <Row label="Model">
+                {t.caseStudy.alarm ? "Alarm" : t.caseStudy.alert ? "Alert" : "No alert"}
+              </Row>
+              <Row label="Sensor">{t.caseStudy.sensor}</Row>
+            </dl>
+          ) : (
           <dl className="mt-2.5 space-y-1.5 border-t border-border pt-2.5">
             <Row label="Main bearing health">
               <span className={cn("font-mono font-medium tabular-nums", STATUS_TEXT[t.status])}>
@@ -74,6 +83,7 @@ export function TurbineTooltip({ turbine, ref }: TurbineTooltipProps) {
               </Row>
             )}
           </dl>
+          )}
 
           <p className="mt-2.5 flex items-center gap-1.5 text-[11px] text-muted-foreground">
             <MousePointerClick aria-hidden className="size-3.5" />
