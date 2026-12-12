@@ -24,7 +24,7 @@ export default function Dashboard() {
             onSelect={(t) => navigate(`/turbines/${t.id}`)}
           />
           <MapHeader turbines={turbines} className="absolute inset-x-3 top-3 z-10" />
-          <p className="pointer-events-none absolute bottom-8 left-3 z-10 max-w-[70%] rounded-md bg-background/75 px-2 py-1 text-[11px] text-muted-foreground backdrop-blur-md">
+          <p className="pointer-events-none absolute top-[10.5rem] left-3 z-10 sm:top-[4.75rem] max-w-[70%] rounded-md bg-background/75 px-2 py-1 text-[11px] text-muted-foreground backdrop-blur-md">
             Layout illustrative. CARE data is anonymised, so real locations are unknown.
           </p>
         </section>

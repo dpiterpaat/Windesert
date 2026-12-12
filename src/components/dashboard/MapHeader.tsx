@@ -25,7 +25,7 @@ export function MapHeader({ turbines, className }: { turbines: Turbine[]; classN
 
   return (
     <div className={cn("pointer-events-none flex flex-wrap items-start justify-between gap-2", className)}>
-      <div className={cn(glass, "flex items-center gap-3 px-3.5 py-2")}>
+      <div className={cn(glass, "flex flex-wrap items-center gap-x-3 gap-y-1 px-3.5 py-2")}>
         <div>
           <h1 className="text-base leading-tight font-semibold tracking-tight">{real ? "Windesert · CARE farm A" : WIND_FARM.name}</h1>
           <p className="text-[11px] text-muted-foreground">
@@ -33,7 +33,7 @@ export function MapHeader({ turbines, className }: { turbines: Turbine[]; classN
           </p>
         </div>
         {real ? (
-          <span className="rounded-full border border-primary/30 bg-primary/10 px-2 py-0.5 text-[10px] font-medium text-primary">
+          <span className="rounded-full border border-primary/30 bg-primary/10 px-2 py-0.5 text-[10px] font-medium whitespace-nowrap text-primary">
             CARE to Compare · real SCADA
           </span>
         ) : (

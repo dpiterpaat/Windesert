@@ -48,7 +48,7 @@ export default function TurbineDetail() {
                   {[
                     ["Logged event", c.eventDescription],
                     ["Model result", c.alarm ? "Alarm (3σ, 24 h)" : c.alert ? "Alert (2σ, 6 h)" : "No alert"],
-                    ["Peak above expected", c.peakResidualC == null ? "–" : `${c.peakResidualC.toFixed(1)} °C`],
+                    ["Peak 10-min residual", c.peakResidualC == null ? "–" : `${c.peakResidualC.toFixed(1)} °C`],
                     ["Downtime in fault window", c.eventLabel === "anomaly" ? `${Math.round(c.downtimeShareInWindow * 100)}%` : "–"],
                   ].map(([label, value]) => (
                     <div key={label} className="rounded-2xl border border-border bg-card/60 p-4">

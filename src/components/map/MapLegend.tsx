@@ -15,7 +15,7 @@ export function MapLegend({ turbines, className }: { turbines: Turbine[]; classN
   return (
     <div className={cn(GLASS, "rounded-xl px-3 py-2", className)}>
       <p className="mb-1.5 text-[10px] font-medium tracking-wide text-muted-foreground uppercase">
-        Main bearing health
+        Model status
       </p>
       <ul className="grid grid-cols-2 gap-x-4 gap-y-1 sm:flex sm:items-center sm:gap-4">
         {STATUS_LEGEND_ORDER.map((status) => (

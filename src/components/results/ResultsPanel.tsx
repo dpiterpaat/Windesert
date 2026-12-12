@@ -6,11 +6,11 @@ const yes = (on: boolean, tone: string) => (
   <span className={cn("font-medium", on ? tone : "text-muted-foreground")}>{on ? "yes" : "–"}</span>
 );
 
-function FaultRow({ e }: { e: ResultEvent }) {
+function FaultRow({ e, label }: { e: ResultEvent; label?: string }) {
   const lead = e.alarm?.lead_days_to_end ?? null;
   return (
     <TableRow>
-      <TableCell className="font-mono tabular-nums">{e.key}</TableCell>
+      <TableCell className="font-mono tabular-nums">{label ?? e.key}</TableCell>
       <TableCell className="text-muted-foreground">{e.set}</TableCell>
       <TableCell>{e.component}</TableCell>
       <TableCell>{yes(!!e.alert, "text-status-warning")}</TableCell>
@@ -103,7 +103,15 @@ export function ResultsPanel() {
               <FaultRow key={e.key} e={e} />
             ))}
             {tuningFaults.map((e) => (
-              <FaultRow key={e.key} e={e} />
+              <FaultRow
+                key={e.key}
+                e={e}
+                label={
+                  e.group
+                    ? events.filter((x) => x.group === e.group).map((x) => x.key).sort().join(" + ")
+                    : undefined
+                }
+              />
             ))}
           </TableBody>
         </Table>

@@ -28,7 +28,7 @@ export function CasesPanel({ turbines, index }: { turbines: Turbine[]; index?: n
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-xs font-medium">{t.name}</div>
                   <div className="truncate text-[11px] text-muted-foreground">
-                    Logged: {c.eventDescription} · Model: {said}
+                    {said} · Logged: {c.eventDescription}
                   </div>
                 </div>
                 <ChevronRight className="size-3.5 shrink-0 text-muted-foreground" />
