@@ -3,7 +3,7 @@
 | File | Size | Use |
 | --- | --- | --- |
 | `turbine.glb` | 66.6 KB (66,580 bytes) | Map view (deck.gl ScenegraphLayer), spinning rotor |
-| `turbine-parts.glb` | 263 KB (263,340 bytes) | Turbine detail page, exploded view of the nacelle |
+| `turbine-parts.glb` | 1.31 MB (1,313,848 bytes) | Turbine detail page, exploded view of the nacelle |
 
 Source: `assets/blender/turbine.blend` (scene `Windesert_Turbine`). No textures, no Draco, Principled BSDF materials only.
 
@@ -61,13 +61,13 @@ Turbine
 └─ Nacelle                      (empty, translation 0, 108, 0)
    ├─ Nacelle_Cover             (own material Nacelle_Cover_White, so you can hide it or make it transparent)
    │  └─ Sensor_Nacelle_Anemometer
-   ├─ Main_Shaft
+   ├─ Main_Shaft                (forged hollow shaft: rotor flange + bolts, taper, shrink disc at the gearbox)
    ├─ Main_Bearing              (3 primitives: Bearing_Housing, Bearing_Races, Bearing_Rollers)
    │  ├─ Sensor_MainBearing_Vibration
    │  └─ Sensor_MainBearing_Temperature
-   ├─ Gearbox
+   ├─ Gearbox                   (2 primitives: Gearbox_Steel, Steel_Shaft)
    │  └─ Sensor_Gearbox_Vibration
-   ├─ Generator
+   ├─ Generator                 (3 primitives: Generator_Steel, Steel_Shaft, Bedplate_Cast)
    │  └─ Sensor_Generator_Temperature
    ├─ Bedplate
    ├─ Yaw_System
@@ -81,6 +81,13 @@ Turbine
 - Each part's origin is at its own center. The drivetrain parts are centered on the shaft axis. This makes it easy to offset them for an exploded view: move drivetrain parts along Z (the shaft axis) and lift `Nacelle_Cover` along +Y.
 - Each sensor empty is a **child of the part it measures**, so it moves with that part in the exploded view. Use the empty's world position for markers or labels.
 
+What the drivetrain parts show (a geared ~4 MW drivetrain with a 3-point mount):
+
+- `Main_Bearing`: a spherical roller bearing (two rows of 28 gold barrel rollers, inner ring, spherical outer ring) in a split plummer-block housing with feet bolted to the bedplate and seal covers on both faces. **Cutaway:** the quadrant facing +X and up (model x > 0, y > 110) is removed from the housing, seal covers and outer ring, so the rollers and inner ring show from a camera at +X, in front (+Z) and above. The inner ring and all rollers are complete.
+- `Main_Shaft`: rotor flange (24 bolts) at the hub end, taper from 1.4 m to 0.85 m diameter, shrink disc where it enters the gearbox.
+- `Gearbox`: ribbed first planetary stage (3.24 m diameter) with two torque arms and elastomer bushings resting on the bedplate brackets (x = ±1.58), second planetary stage, parallel helical stage, high-speed output 0.3 m above the main axis.
+- `Generator`: finned doubly-fed induction generator with end shields, slip-ring housing, air-to-air cooler and fan on top, terminal box on the +X side, support frame. The brake disc, brake caliper and composite coupling between the gearbox output and the generator belong to this node.
+
 Model-space positions (glTF, meters) in the assembled state:
 
 | Node | Position (x, y, z) |
@@ -93,13 +100,15 @@ Model-space positions (glTF, meters) in the assembled state:
 | Yaw_System | 0, 108.0, 0 |
 | Nacelle_Cover (center) | 0, 110.0, -2.0 |
 | Rotor / Hub center | 0, 110.0, 6.5 |
-| Sensor_MainBearing_Vibration | 0, 111.6, 2.4 (top of the bearing housing) |
-| Sensor_MainBearing_Temperature | 1.45, 110.66, 2.4 (side of the housing) |
-| Sensor_Gearbox_Vibration | 0, 111.58, -2.45 |
+| Sensor_MainBearing_Vibration | -0.27, 111.56, 2.4 (top of the bearing housing, just left of the cutaway) |
+| Sensor_MainBearing_Temperature | 1.49, 109.46, 2.4 (+X side of the housing, below the cutaway) |
+| Sensor_Gearbox_Vibration | 0, 111.68, -2.45 (top of the first planetary stage) |
 | Sensor_Generator_Temperature | 0, 111.33, -6.0 |
 | Sensor_Nacelle_Anemometer | 0, 113.45, -7.0 (top of the mast on the cover) |
 
-Materials: `Steel_Shaft`, `Bearing_Housing` (warm, muted bronze), `Bearing_Races`, `Bearing_Rollers`, `Gearbox_Steel`, `Generator_Steel`, `Bedplate_Cast`, `Yaw_Steel`, `Nacelle_Cover_White`, plus the three materials from `turbine.glb`.
+Materials: `Steel_Shaft` (bright steel), `Bearing_Housing` (dark graphite), `Bearing_Races` (bright steel), `Bearing_Rollers` (gold, metallic 0.8), `Gearbox_Steel` (steel blue), `Generator_Steel` (gray), `Bedplate_Cast`, `Yaw_Steel`, `Nacelle_Cover_White`, plus the three materials from `turbine.glb`. All materials are double-sided. Vertex count is about 40k (POSITION and NORMAL only, no UVs).
+
+To re-export from Blender: scene `Windesert_Turbine`, select only the `Parts_Turbine` hierarchy, temporarily move `Parts_Turbine` to the origin and strip the `Parts_` prefix from object and mesh names (rename the map objects first), then export glTF binary with `use_selection`, `use_active_scene`, +Y up, apply modifiers, no animations.
 
 ## Notes for three.js / react-three-fiber
 
