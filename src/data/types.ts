@@ -26,8 +26,9 @@ export interface TrendPoint {
 export type ComponentId = "main-bearing" | "main-shaft" | "gearbox" | "generator";
 
 /**
- * One recurring maintenance task, with the interval from the manufacturer's service plan
- * next to the interval the Windesert model recommends for this turbine.
+ * One recurring maintenance task. The manufacturer's service plan repeats it at a fixed interval.
+ * The model does NOT set a new interval: it gives one recommended date for the next time,
+ * from the turbine's current condition, and recomputes that date when new data arrives.
  */
 export interface MaintenanceInterval {
   id: string;
@@ -36,11 +37,11 @@ export interface MaintenanceInterval {
   task: string;
   /** Interval in the manufacturer's (OEM) service plan, in days. Fixed for the turbine type. */
   manufacturerIntervalDays: number;
-  /** Interval the model recommends for this turbine, in days, from its condition and reliability */
-  modelIntervalDays: number;
-  /** ISO date the task was last done. Next due date = lastDone + interval. */
+  /** ISO date the task was last done. Manufacturer's next date = lastDone + manufacturerIntervalDays. */
   lastDone: string;
-  /** One line from the model on why its interval differs from the manufacturer's */
+  /** ISO date the model recommends for the next time. A single date, not a repeating interval. */
+  modelNextDue: string;
+  /** One line from the model on why its date differs from the manufacturer's (or why it agrees) */
   reason: string;
 }
 
@@ -71,6 +72,6 @@ export interface Turbine {
   healthTrend: TrendPoint[];
   /** One-line explanation from the model for the current status */
   diagnosis: string;
-  /** Manufacturer vs model maintenance intervals, one entry per task */
+  /** Manufacturer schedule vs the model's recommended next date, one entry per task */
   maintenanceIntervals: MaintenanceInterval[];
 }
