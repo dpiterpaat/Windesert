@@ -1,0 +1,8 @@
+# Python 3.12 recommended (see README). Free, open-source libraries only.
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.5
+pyarrow>=16
+# Reads the private Hugging Face dataset over hf:// paths (streams, no local copy).
+huggingface_hub>=0.25
+fsspec>=2024.6

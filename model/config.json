@@ -1,0 +1,345 @@
+{
+  "_note": "Settings for the pipeline. Source: docs/HANDOFF.md (sections 0.13, R1, R2, 5). Tune on farm A only. Set frozen to true and commit BEFORE running farm B or C. Any change after that must be logged in results.",
+  "frozen": false,
+  "frozen_at": null,
+  "dataset": {
+    "_note": "The private Hugging Face dataset id is read from the env var below, never written in this public repo.",
+    "repo_id_env": "WINDESERT_HF_DATASET",
+    "repo_type": "dataset",
+    "farm_paths": {
+      "A": "wind_diagnostics/raw/care_edp_farm_a/Wind Farm A",
+      "B": "wind_diagnostics/raw/care_farm_b",
+      "C": "wind_diagnostics/raw/care_farm_c"
+    },
+    "_paths_note": "All three farm paths checked against the dataset at commit 34ebd30 (model/check_data.py).",
+    "csv_sep": ";",
+    "feature_description_encoding": "utf-8"
+  },
+  "training": {
+    "train_rows": "train_test == 'train'",
+    "normal_status_ids": [
+      0,
+      2
+    ],
+    "status_names": {
+      "0": "normal",
+      "1": "derated",
+      "2": "idling",
+      "3": "service",
+      "4": "downtime",
+      "5": "other"
+    },
+    "model": "sklearn.HistGradientBoostingRegressor",
+    "_model_note": "LightGBM is allowed by the handoff but optional; scikit-learn is the default so it installs everywhere."
+  },
+  "alarm_rule": {
+    "_note": "Handoff 0.13: conservative two-level rule. Residual z = (measured - predicted) / sigma of the training residuals.",
+    "alert": {
+      "z": 2.0,
+      "rows": 36,
+      "hours": 6,
+      "status": "monitor/warning"
+    },
+    "alarm": {
+      "z": 3.0,
+      "rows": 144,
+      "hours": 24,
+      "status": "critical"
+    },
+    "absolute_limit_margin_c": 5.0,
+    "_absolute_note": "Also alarm if a temperature exceeds the highest training value for that turbine by this margin. 5 C is an assumption.",
+    "gap_status_ids": [
+      3,
+      4
+    ],
+    "_gap_note": "Rows with these statuses break a run but do not reset an active alert or alarm.",
+    "clear": {
+      "z": 1.0,
+      "rows": 144,
+      "hours": 24
+    },
+    "_clear_note": "Latching: an alert or alarm stays on until the residual has been below 1 sigma for 24 h."
+  },
+  "scoring": {
+    "_note": "Handoff 0.3 / R2. Caught = alarm between the first prediction row and event_end. Lead time = event_end minus first alarm, in days, plus a yes/no for before event_start.",
+    "lead_time_reference": "event_end",
+    "merge_events": [
+      [
+        51,
+        72
+      ]
+    ],
+    "_merge_note": "Farm A 51 and 72 are one failure (turbine 21, Oct 2023). Count once; use event 51 start; caught if either dataset alarms."
+  },
+  "sensors": {
+    "_note": "Map by description, never by sensor number across farms (farm A sensor_52 is rotor rpm, farm B sensor_52 is a rotor bearing temperature).",
+    "A": {
+      "inputs": {
+        "power": "power_30_avg",
+        "wind_speed": "wind_speed_3_avg",
+        "rotor_rpm": "sensor_52_avg",
+        "ambient_temp": "sensor_0_avg"
+      },
+      "targets": {
+        "gearbox_bearing_hss": {
+          "column": "sensor_11_avg",
+          "component": "gearbox bearing"
+        },
+        "gear_oil": {
+          "column": "sensor_12_avg",
+          "component": "gear oil"
+        },
+        "generator_bearing_de": {
+          "column": "sensor_13_avg",
+          "component": "generator bearing"
+        },
+        "generator_bearing_nde": {
+          "column": "sensor_14_avg",
+          "component": "generator bearing"
+        }
+      },
+      "sentinels": {
+        "sensor_13_avg": [
+          205.0
+        ],
+        "sensor_14_avg": [
+          205.0
+        ]
+      },
+      "_sentinel_note": "Checked on event 10: both generator bearing columns hit 205 C (140 and 690 rows). Treat as missing."
+    },
+    "B": {
+      "inputs": {
+        "power": "power_62_avg",
+        "wind_speed": "wind_speed_61_avg",
+        "rotor_rpm": "sensor_25_avg",
+        "ambient_temp": "sensor_8_avg"
+      },
+      "targets": {
+        "gearbox_bearing_1": {
+          "column": "sensor_34_avg",
+          "component": "gearbox bearing"
+        },
+        "gearbox_bearing_2": {
+          "column": "sensor_35_avg",
+          "component": "gearbox bearing"
+        },
+        "gearbox_bearing_3": {
+          "column": "sensor_36_avg",
+          "component": "gearbox bearing"
+        },
+        "gearbox_bearing_4": {
+          "column": "sensor_37_avg",
+          "component": "gearbox bearing"
+        },
+        "gear_oil_inlet": {
+          "column": "sensor_38_avg",
+          "component": "gear oil"
+        },
+        "gear_oil_tank": {
+          "column": "sensor_39_avg",
+          "component": "gear oil"
+        },
+        "rotor_bearing_1": {
+          "column": "sensor_51_avg",
+          "component": "main bearing"
+        },
+        "rotor_bearing_2": {
+          "column": "sensor_52_avg",
+          "component": "main bearing"
+        },
+        "generator_bearing_1": {
+          "column": "sensor_32_avg",
+          "component": "generator bearing"
+        },
+        "generator_bearing_2": {
+          "column": "sensor_33_avg",
+          "component": "generator bearing"
+        }
+      },
+      "_wind_note": "Best farm B wind speed column is not decided (59, 60, 61 or sensor_6)."
+    },
+    "C": {
+      "inputs": {
+        "power": "power_6_avg",
+        "wind_speed": "wind_speed_236_avg",
+        "rotor_rpm": "sensor_144_avg",
+        "ambient_temp": "sensor_7_avg"
+      },
+      "targets": {
+        "oil_level": {
+          "column": "sensor_94_avg",
+          "component": "oil system"
+        },
+        "gearbox_oil_pressure_1": {
+          "column": "sensor_117_avg",
+          "component": "oil system"
+        },
+        "gearbox_oil_pressure_2": {
+          "column": "sensor_118_avg",
+          "component": "oil system"
+        },
+        "oil_pump_current_1": {
+          "column": "sensor_87_avg",
+          "component": "oil system"
+        },
+        "oil_pump_current_2": {
+          "column": "sensor_88_avg",
+          "component": "oil system"
+        },
+        "oil_pump_current_3": {
+          "column": "sensor_89_avg",
+          "component": "oil system"
+        },
+        "gearbox_oil_temp_1": {
+          "column": "sensor_186_avg",
+          "component": "gear oil"
+        },
+        "gearbox_oil_temp_2": {
+          "column": "sensor_187_avg",
+          "component": "gear oil"
+        },
+        "gearbox_oil_inlet_1": {
+          "column": "sensor_189_avg",
+          "component": "gear oil"
+        },
+        "gearbox_oil_inlet_2": {
+          "column": "sensor_190_avg",
+          "component": "gear oil"
+        },
+        "gearbox_filter_a": {
+          "column": "sensor_97_avg",
+          "component": "oil system"
+        },
+        "gearbox_filter_b": {
+          "column": "sensor_98_avg",
+          "component": "oil system"
+        },
+        "gearbox_filter_c": {
+          "column": "sensor_99_avg",
+          "component": "oil system"
+        },
+        "planetary_bearing_a1": {
+          "column": "sensor_151_avg",
+          "component": "gearbox bearing"
+        },
+        "planetary_bearing_a2": {
+          "column": "sensor_152_avg",
+          "component": "gearbox bearing"
+        },
+        "planetary_bearing_b1": {
+          "column": "sensor_153_avg",
+          "component": "gearbox bearing"
+        },
+        "planetary_bearing_b2": {
+          "column": "sensor_154_avg",
+          "component": "gearbox bearing"
+        },
+        "planetary_bearing_c1": {
+          "column": "sensor_155_avg",
+          "component": "gearbox bearing"
+        },
+        "planetary_bearing_c2": {
+          "column": "sensor_156_avg",
+          "component": "gearbox bearing"
+        },
+        "planetary_bearing_d1": {
+          "column": "sensor_157_avg",
+          "component": "gearbox bearing"
+        },
+        "planetary_bearing_d2": {
+          "column": "sensor_158_avg",
+          "component": "gearbox bearing"
+        }
+      },
+      "_notes": [
+        "Wind speed 1+2 (wind_speed_236), rotor speed 1 (sensor_144), ambient (sensor_7) chosen from feature_description.csv; alternatives: wind_speed_235/237, sensor_145, sensor_41/177.",
+        "Planetary bearing temperatures use 'Temperature 1' (sensor_151-158); 'Temperature 2' is sensor_159-166.",
+        "Filter pollution indicators are noisy (z 13.9 on a normal dataset, handoff 0.5).",
+        "Farm C also has rotor bearing temperatures (sensor_194-198), unlike handoff 0.9; not used because no farm C fault is a main bearing fault.",
+        "Drop gearbox oil temperature in event 33 (sensor artefact, handoff 0.5)."
+      ],
+      "exclude": {
+        "33": [
+          "sensor_186_avg",
+          "sensor_187_avg"
+        ]
+      }
+    }
+  },
+  "events": {
+    "A": {
+      "tuning_faults": [
+        0,
+        10,
+        40,
+        51,
+        72
+      ],
+      "tuning_normals": [
+        3,
+        13,
+        14,
+        17,
+        24,
+        25,
+        38,
+        69,
+        71,
+        92
+      ],
+      "contrast": [
+        22,
+        26,
+        42,
+        45,
+        68,
+        73,
+        84
+      ],
+      "_note": "Farm A is the tuning farm only."
+    },
+    "B": {
+      "blind_faults": [
+        53,
+        27,
+        77
+      ],
+      "blind_normals": [
+        2,
+        21,
+        23,
+        52,
+        74,
+        82,
+        83,
+        86,
+        87
+      ],
+      "contrast": [
+        7,
+        19,
+        34
+      ]
+    },
+    "C": {
+      "blind_faults": [
+        12,
+        39,
+        49
+      ],
+      "blind_normals": "all event_label == 'normal' in event_info.csv (31 datasets)",
+      "contrast": "every anomaly except 12, 39, 49 (24 events); list 9 and 33 (yaw/blade grease) separately",
+      "expected_contrast_alarms": [
+        16,
+        18
+      ]
+    },
+    "blind_test_disclosure": "Farms B and C were inspected in an earlier exploratory check, but not used for tuning."
+  },
+  "output": {
+    "dir": "src/data/generated",
+    "downsample": "1h",
+    "_note": "Small JSON only. CARE is CC BY-SA 4.0: derived JSON in this public repo is share-alike; add an attribution line on screen."
+  }
+}
