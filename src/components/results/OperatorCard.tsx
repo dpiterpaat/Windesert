@@ -71,6 +71,7 @@ export function OperatorCard({ c }: { c: CaseStudy }) {
         <p className="text-xs text-muted-foreground">
           {lvl ? `${lvl.component} · ${c.alarm ? "alarm" : "alert"} on ${lvl.sensor}` : `No alert · ${c.sensor}`}
           {c.peakResidualC != null && ` · peak ${c.peakResidualC.toFixed(1)} °C above expected`}
+          {lvl && (c.alarmDays ?? c.alertDays) != null && ` · for about ${c.alarmDays ?? c.alertDays} days`}
         </p>
       </header>
       <p className="text-sm text-pretty">{c.operatorCard.text}</p>

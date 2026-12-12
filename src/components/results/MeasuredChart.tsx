@@ -17,7 +17,7 @@ export function MeasuredChart({ c }: { c: CaseStudy }) {
 
   const t0 = pts[0].t;
   const t1 = pts[pts.length - 1].t;
-  const vals = pts.flatMap((p) => [p.m, p.p == null ? null : p.p + 3 * c.sigma]).filter((v): v is number => v != null);
+  const vals = pts.flatMap((p) => [p.m, p.p, p.p == null ? null : p.p + 3 * c.sigma]).filter((v): v is number => v != null);
   const lo = Math.floor(Math.min(...vals) - 2);
   const hi = Math.ceil(Math.max(...vals) + 2);
   const x = (t: number) => PAD.l + ((t - t0) / (t1 - t0)) * (W - PAD.l - PAD.r);

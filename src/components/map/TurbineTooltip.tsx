@@ -58,7 +58,11 @@ export function TurbineTooltip({ turbine, ref }: TurbineTooltipProps) {
             <dl className="mt-2.5 space-y-1.5 border-t border-border pt-2.5">
               <Row label="Logged event">{t.caseStudy.eventDescription}</Row>
               <Row label="Model">
-                {t.caseStudy.alarm ? "Alarm" : t.caseStudy.alert ? "Alert" : "No alert"}
+                {t.caseStudy.alarm
+                  ? "Alarm"
+                  : t.caseStudy.alert
+                    ? t.caseStudy.eventLabel === "normal" ? "Alert (false alert)" : "Alert"
+                    : t.caseStudy.eventLabel === "anomaly" ? "No alert (missed)" : "No alert"}
               </Row>
               <Row label="Sensor">{t.caseStudy.sensor}</Row>
             </dl>

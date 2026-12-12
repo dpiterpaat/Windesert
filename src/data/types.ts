@@ -91,6 +91,9 @@ export interface CaseStudy {
   /** Residual standard deviation from held-out training rows, °C */
   sigma: number;
   peakResidualC: number | null;
+  /** Latched duration of the alert / alarm, days */
+  alertDays?: number | null;
+  alarmDays?: number | null;
   peakZ: number | null;
   absLimitC: number | null;
   trainStart: string;

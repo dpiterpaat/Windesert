@@ -240,9 +240,10 @@ def analyse(farm: str, event_id: int, rule: dict, ei_row: pd.Series, keep_series
                 out["alarm_by"] = "absolute limit"
         out["peak_z"] = round(float(np.nanmax(zw)), 2) if np.isfinite(zw).any() else None
         out["peak_resid"] = round(float(np.nanmax(resid[widx] if kind == "temp" else np.abs(resid[widx]))), 2) if len(widx) else None
-        if out["alarm"] >= 0:
-            end = latched_span(zw, vw, int(np.searchsorted(widx, out["alarm"])), rule)
-            out["alarm_days"] = round((df["time_stamp"].iloc[widx[end]] - df["time_stamp"].iloc[out["alarm"]]).total_seconds() / 86400, 1)
+        for lvl in ("alert", "alarm"):  # latched duration (handoff 0.13)
+            if out[lvl] >= 0:
+                end = latched_span(zw, vw, int(np.searchsorted(widx, out[lvl])), rule)
+                out[f"{lvl}_days"] = round((df["time_stamp"].iloc[widx[end]] - df["time_stamp"].iloc[out[lvl]]).total_seconds() / 86400, 1)
         per_target[t] = out
         if keep_series:
             out["_pred"], out["_sigma"] = pred, sigma
@@ -409,23 +410,27 @@ def export():
         win_status = last["status_type_id"].value_counts(normalize=True)
         downtime_share = float(win_status.get(3, 0) + win_status.get(4, 0))
         tg = pt[t]
+        days = tg.get("alarm_days" if r["alarm"] else "alert_days")
         if lvl:
-            text = (f"{lvl['sensor']} ran up to {tg['peak_resid']:.1f} °C above the model's expected value. "
+            text = (f"{lvl['sensor']} ran up to {tg['peak_resid']:.1f} °C above the model's expected value"
+                    f"{f' for about {days} days' if days else ''}. "
                     f"{'Alarm' if r['alarm'] else 'Alert'} raised {lvl['time'][:16]}. "
                     f"Inspect the {lvl['component'].lower()} within 2 weeks.")
+            if r["label"] == "normal":
+                text += " (No fault was logged for this period, so this is a false alert.)"
         elif downtime_share > 0.9:
             text = ("No alert: the turbine was stopped (downtime) for almost the whole logged fault window, "
                     "so the temperature sensors could not show the fault before it was logged.")
         else:
-            text = (f"No sustained deviation: {tg['label']} stayed within the alert band "
-                    f"(peak {tg['peak_z']}σ for under 6 h). No action from temperature data.")
+            text = (f"No alert: {tg['label']} never stayed above the 2σ alert band for 6 hours "
+                    f"(1-hour peak {tg['peak_z']}σ). The temperature data gave no warning of this fault.")
         cases.append({
             "id": f"a-{r['asset_id']}-{e}", "farm": "A", "assetId": r["asset_id"], "eventId": e,
             "name": f"Farm A · Turbine {r['asset_id']}", "eventLabel": r["label"],
             "eventDescription": r["description"] if r["description"] != "nan" else "Normal operation (no logged fault)",
             "component": comp, "status": "critical" if r["alarm"] else "warning" if r["alert"] else "healthy",
             "alert": r["alert"], "alarm": r["alarm"], "sensor": tg["label"], "sigma": round(sig, 2),
-            "peakResidualC": tg["peak_resid"], "peakZ": tg["peak_z"], "absLimitC": tg.get("abs_limit_c"),
+            "peakResidualC": tg["peak_resid"], "alertDays": tg.get("alert_days"), "alarmDays": tg.get("alarm_days"), "peakZ": tg["peak_z"], "absLimitC": tg.get("abs_limit_c"),
             "trainStart": r["train_start"], "predStart": r["pred_start"], "eventStart": r["event_start"], "eventEnd": r["event_end"],
             "downtimeShareInWindow": round(downtime_share, 2),
             "latest": {"powerNorm": round(float(last["power_30_avg"].dropna().iloc[-1]), 2) if last["power_30_avg"].notna().any() else None,

@@ -13,7 +13,11 @@ export function CasesPanel({ turbines, index }: { turbines: Turbine[]; index?: n
         {turbines.map((t) => {
           const c = t.caseStudy!;
           const s = STATUS_CLASSES[t.status];
-          const said = c.alarm ? "Alarm" : c.alert ? "Alert" : "No alert";
+          const said = c.alarm
+            ? "Alarm"
+            : c.alert
+              ? c.eventLabel === "normal" ? "Alert (false alert)" : "Alert"
+              : c.eventLabel === "anomaly" ? "No alert (missed)" : "No alert";
           return (
             <li key={t.id} className="flex flex-1">
               <Link

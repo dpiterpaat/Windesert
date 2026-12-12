@@ -25,6 +25,7 @@ function FaultRow({ e }: { e: ResultEvent }) {
 export function ResultsPanel() {
   const { blind, tuning, events } = RESULTS;
   const a = blind.alarm;
+  const al = blind.alert;
   const farms = RESULTS.blindFarms.join(" and ");
   const blindFaults = events.filter((e) => e.set === "blind test" && e.role === "fault");
   // Farm A 51 and 72 are one failure: show one row for the group.
@@ -45,8 +46,19 @@ export function ResultsPanel() {
       <header className="flex flex-col gap-1.5">
         <h2 className="text-base font-semibold tracking-tight">Blind test result</h2>
         <p className="text-sm text-pretty">
-          Tuned on farm A, tested on farms {farms}, which were not used for tuning: at the alarm level the
-          model caught <b className="font-mono tabular-nums">{a.caught} of {a.faults_total}</b> real component
+          Tuned on farm A, tested on farms {farms}, which were not used for tuning: at the alert level the model
+          caught <b className="font-mono tabular-nums">{al.caught} of {al.faults_total}</b> real component faults
+          {al.mean_lead_days_to_end != null && (
+            <>
+              , on average <b className="font-mono tabular-nums">{al.mean_lead_days_to_end} days</b> before the end
+              of the logged fault window
+            </>
+          )}
+          , with <b className="font-mono tabular-nums">{al.false_alarms} false alerts</b> on {al.normal_total} normal
+          periods (and {al.contrast_alarms} alerts on {al.contrast_total} unrelated faults).
+        </p>
+        <p className="text-sm text-pretty text-muted-foreground">
+          At the stricter alarm level it caught <b className="font-mono text-foreground tabular-nums">{a.caught} of {a.faults_total}</b>{" "}
           faults
           {a.mean_lead_days_to_end != null && (
             <>
@@ -115,7 +127,10 @@ export function ResultsPanel() {
           fleet's false-alarm rate would differ. Farm B targets are rotor bearing temperatures, which farm A has no
           sensor for. Farm C uses oil level, oil pressure and pump currents (SCADA proxies). Farms B and C were
           inspected in an earlier exploratory check, but not used for tuning. Only 4 farm C normal periods were
-          tested.
+          tested, and farm C's unrelated faults were not run. The farm C sensors were chosen after the rule was
+          frozen, by description (oil level, oil pressure, oil pump currents, oil and planetary bearing
+          temperatures), before farm C was run. The alert level fires on most periods, so it does not yet separate
+          faults from normal operation.
         </li>
         <li>
           Not observable with these sensors (next steps): bearing hardening / white etching cracks, abrasion from
@@ -123,8 +138,8 @@ export function ResultsPanel() {
           farms A and C.
         </li>
         <li>
-          Model: {RESULTS.model} normal-behaviour model per turbine and sensor. Data: CARE to Compare (Gück et al.),
-          CC BY-SA 4.0.
+          Model: {RESULTS.model} normal-behaviour model per turbine and sensor. Data: CARE to Compare wind farm
+          SCADA dataset (Zenodo record 15846963), CC BY-SA 4.0.
         </li>
       </ul>
     </section>
