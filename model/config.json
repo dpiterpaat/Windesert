@@ -30,7 +30,15 @@
       "5": "other"
     },
     "model": "sklearn.HistGradientBoostingRegressor",
-    "_model_note": "LightGBM is allowed by the handoff but optional; scikit-learn is the default so it installs everywhere."
+    "_model_note": "LightGBM is allowed by the handoff but optional; scikit-learn is the default so it installs everywhere.",
+    "validation_fraction": 0.2,
+    "_validation_note": "The last 20% of the healthy training rows (in time) are held out: the model is fitted on the first 80%, and the residual mean and sigma come from the held-out 20%, so sigma is not optimistic.",
+    "extra_features": [
+      "power rolling mean 1 h and 6 h",
+      "ambient rolling mean 6 h",
+      "wind rolling mean 1 h"
+    ],
+    "min_training_rows": 1000
   },
   "alarm_rule": {
     "_note": "Handoff 0.13: conservative two-level rule. Residual z = (measured - predicted) / sigma of the training residuals.",
@@ -58,7 +66,16 @@
       "rows": 144,
       "hours": 24
     },
-    "_clear_note": "Latching: an alert or alarm stays on until the residual has been below 1 sigma for 24 h."
+    "_clear_note": "Latching: an alert or alarm stays on until the residual has been below 1 sigma for 24 h.",
+    "absolute_limit_rows": 6,
+    "_absolute_rows_note": "Not set in the handoff: the absolute limit must hold for 6 valid rows (1 h) so one bad reading does not alarm. Applies to temperature targets only.",
+    "valid_status_ids": [
+      0,
+      1,
+      2
+    ],
+    "_valid_note": "Rows with status 0, 1 or 2 count toward a run. Status 3, 4, 5 or a missing value break a run but keep the current level.",
+    "evaluate_on": "prediction rows only (training rows are in-sample)"
   },
   "scoring": {
     "_note": "Handoff 0.3 / R2. Caught = alarm between the first prediction row and event_end. Lead time = event_end minus first alarm, in days, plus a yes/no for before event_start.",
@@ -83,19 +100,27 @@
       "targets": {
         "gearbox_bearing_hss": {
           "column": "sensor_11_avg",
-          "component": "gearbox bearing"
+          "component": "gearbox bearing",
+          "kind": "temperature",
+          "direction": "up"
         },
         "gear_oil": {
           "column": "sensor_12_avg",
-          "component": "gear oil"
+          "component": "gear oil",
+          "kind": "temperature",
+          "direction": "up"
         },
         "generator_bearing_de": {
           "column": "sensor_13_avg",
-          "component": "generator bearing"
+          "component": "generator bearing",
+          "kind": "temperature",
+          "direction": "up"
         },
         "generator_bearing_nde": {
           "column": "sensor_14_avg",
-          "component": "generator bearing"
+          "component": "generator bearing",
+          "kind": "temperature",
+          "direction": "up"
         }
       },
       "sentinels": {
@@ -118,43 +143,63 @@
       "targets": {
         "gearbox_bearing_1": {
           "column": "sensor_34_avg",
-          "component": "gearbox bearing"
+          "component": "gearbox bearing",
+          "kind": "temperature",
+          "direction": "up"
         },
         "gearbox_bearing_2": {
           "column": "sensor_35_avg",
-          "component": "gearbox bearing"
+          "component": "gearbox bearing",
+          "kind": "temperature",
+          "direction": "up"
         },
         "gearbox_bearing_3": {
           "column": "sensor_36_avg",
-          "component": "gearbox bearing"
+          "component": "gearbox bearing",
+          "kind": "temperature",
+          "direction": "up"
         },
         "gearbox_bearing_4": {
           "column": "sensor_37_avg",
-          "component": "gearbox bearing"
+          "component": "gearbox bearing",
+          "kind": "temperature",
+          "direction": "up"
         },
         "gear_oil_inlet": {
           "column": "sensor_38_avg",
-          "component": "gear oil"
+          "component": "gear oil",
+          "kind": "temperature",
+          "direction": "up"
         },
         "gear_oil_tank": {
           "column": "sensor_39_avg",
-          "component": "gear oil"
+          "component": "gear oil",
+          "kind": "temperature",
+          "direction": "up"
         },
         "rotor_bearing_1": {
           "column": "sensor_51_avg",
-          "component": "main bearing"
+          "component": "main bearing",
+          "kind": "temperature",
+          "direction": "up"
         },
         "rotor_bearing_2": {
           "column": "sensor_52_avg",
-          "component": "main bearing"
+          "component": "main bearing",
+          "kind": "temperature",
+          "direction": "up"
         },
         "generator_bearing_1": {
           "column": "sensor_32_avg",
-          "component": "generator bearing"
+          "component": "generator bearing",
+          "kind": "temperature",
+          "direction": "up"
         },
         "generator_bearing_2": {
           "column": "sensor_33_avg",
-          "component": "generator bearing"
+          "component": "generator bearing",
+          "kind": "temperature",
+          "direction": "up"
         }
       },
       "_wind_note": "Best farm B wind speed column is not decided (59, 60, 61 or sensor_6)."
@@ -169,87 +214,129 @@
       "targets": {
         "oil_level": {
           "column": "sensor_94_avg",
-          "component": "oil system"
+          "component": "oil system",
+          "kind": "other",
+          "direction": "both"
         },
         "gearbox_oil_pressure_1": {
           "column": "sensor_117_avg",
-          "component": "oil system"
+          "component": "oil system",
+          "kind": "other",
+          "direction": "both"
         },
         "gearbox_oil_pressure_2": {
           "column": "sensor_118_avg",
-          "component": "oil system"
+          "component": "oil system",
+          "kind": "other",
+          "direction": "both"
         },
         "oil_pump_current_1": {
           "column": "sensor_87_avg",
-          "component": "oil system"
+          "component": "oil system",
+          "kind": "other",
+          "direction": "both"
         },
         "oil_pump_current_2": {
           "column": "sensor_88_avg",
-          "component": "oil system"
+          "component": "oil system",
+          "kind": "other",
+          "direction": "both"
         },
         "oil_pump_current_3": {
           "column": "sensor_89_avg",
-          "component": "oil system"
+          "component": "oil system",
+          "kind": "other",
+          "direction": "both"
         },
         "gearbox_oil_temp_1": {
           "column": "sensor_186_avg",
-          "component": "gear oil"
+          "component": "gear oil",
+          "kind": "temperature",
+          "direction": "up"
         },
         "gearbox_oil_temp_2": {
           "column": "sensor_187_avg",
-          "component": "gear oil"
+          "component": "gear oil",
+          "kind": "temperature",
+          "direction": "up"
         },
         "gearbox_oil_inlet_1": {
           "column": "sensor_189_avg",
-          "component": "gear oil"
+          "component": "gear oil",
+          "kind": "temperature",
+          "direction": "up"
         },
         "gearbox_oil_inlet_2": {
           "column": "sensor_190_avg",
-          "component": "gear oil"
+          "component": "gear oil",
+          "kind": "temperature",
+          "direction": "up"
         },
         "gearbox_filter_a": {
           "column": "sensor_97_avg",
-          "component": "oil system"
+          "component": "oil system",
+          "kind": "other",
+          "direction": "both"
         },
         "gearbox_filter_b": {
           "column": "sensor_98_avg",
-          "component": "oil system"
+          "component": "oil system",
+          "kind": "other",
+          "direction": "both"
         },
         "gearbox_filter_c": {
           "column": "sensor_99_avg",
-          "component": "oil system"
+          "component": "oil system",
+          "kind": "other",
+          "direction": "both"
         },
         "planetary_bearing_a1": {
           "column": "sensor_151_avg",
-          "component": "gearbox bearing"
+          "component": "gearbox bearing",
+          "kind": "temperature",
+          "direction": "up"
         },
         "planetary_bearing_a2": {
           "column": "sensor_152_avg",
-          "component": "gearbox bearing"
+          "component": "gearbox bearing",
+          "kind": "temperature",
+          "direction": "up"
         },
         "planetary_bearing_b1": {
           "column": "sensor_153_avg",
-          "component": "gearbox bearing"
+          "component": "gearbox bearing",
+          "kind": "temperature",
+          "direction": "up"
         },
         "planetary_bearing_b2": {
           "column": "sensor_154_avg",
-          "component": "gearbox bearing"
+          "component": "gearbox bearing",
+          "kind": "temperature",
+          "direction": "up"
         },
         "planetary_bearing_c1": {
           "column": "sensor_155_avg",
-          "component": "gearbox bearing"
+          "component": "gearbox bearing",
+          "kind": "temperature",
+          "direction": "up"
         },
         "planetary_bearing_c2": {
           "column": "sensor_156_avg",
-          "component": "gearbox bearing"
+          "component": "gearbox bearing",
+          "kind": "temperature",
+          "direction": "up"
         },
         "planetary_bearing_d1": {
           "column": "sensor_157_avg",
-          "component": "gearbox bearing"
+          "component": "gearbox bearing",
+          "kind": "temperature",
+          "direction": "up"
         },
         "planetary_bearing_d2": {
           "column": "sensor_158_avg",
-          "component": "gearbox bearing"
+          "component": "gearbox bearing",
+          "kind": "temperature",
+          "direction": "up"
         }
       },
       "_notes": [
@@ -265,7 +352,8 @@
           "sensor_187_avg"
         ]
       }
-    }
+    },
+    "_direction_note": "Temperatures alarm when hotter than expected (direction up). Oil level, pressure, pump current and filter signals alarm on a deviation either way (direction both): a drop in level or pressure is the fault signature (handoff 0.5)."
   },
   "events": {
     "A": {
