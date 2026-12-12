@@ -3,6 +3,7 @@
 Run (from model/):
     python pipeline.py A          # farm A tuning run
     python pipeline.py B C        # blind test: only after config.json has "frozen": true
+    python pipeline.py C --resume # continue after a network error, skipping finished events
 
 Per event dataset (one turbine, one logged event):
 1. Fit one model per target sensor on healthy training rows (first 80% in time).
@@ -282,7 +283,7 @@ def score(summaries: list[dict], farm: str) -> dict:
 
 # ---------- main ----------
 
-def run_farm(farm: str) -> dict:
+def run_farm(farm: str, resume: bool = False) -> dict:
     cfg = config()
     if farm != "A" and not cfg["frozen"]:
         raise SystemExit("Freeze config.json (frozen: true, committed) before running farm B or C.")
@@ -294,10 +295,17 @@ def run_farm(farm: str) -> dict:
     SERIES_DIR.mkdir(parents=True, exist_ok=True)
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     summaries = []
+    done: set[int] = set()
+    if resume and (RESULTS_DIR / f"{farm.lower()}_events.json").exists():
+        summaries = json.loads((RESULTS_DIR / f"{farm.lower()}_events.json").read_text())["events"]
+        done = {e["event_id"] for e in summaries}
+        print(f"  resuming: {len(done)} events already done")
     # Blind-test faults and same-turbine normals first, so partial runs are useful.
     first = set(ev_cfg.get("blind_faults", [])) | {36, 41, 54, 88, 16, 18} if farm == "C" else set()
     events = events.assign(_order=~events["event_id"].isin(first)).sort_values(["_order", "event_id"])
     for _, ev in events.iterrows():
+        if int(ev["event_id"]) in done:
+            continue
         t0 = time.time()
         summary, series = run_event(farm, ev)
         summaries.append(summary)
@@ -335,5 +343,7 @@ def print_score(result: dict) -> None:
 
 
 if __name__ == "__main__":
-    for farm in sys.argv[1:] or ["A"]:
-        print_score(run_farm(farm))
+    args = sys.argv[1:]
+    resume = "--resume" in args
+    for farm in [a for a in args if a != "--resume"] or ["A"]:
+        print_score(run_farm(farm, resume=resume))

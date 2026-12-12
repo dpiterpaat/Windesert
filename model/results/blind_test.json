@@ -1,0 +1,173 @@
+{
+ "generated_at": "2026-12-12T18:46:15+00:00",
+ "config_frozen_at": "2026-12-12T16:32:11+00:00",
+ "tuned_on": "farm A",
+ "tested_on": "farms B and C (not used for tuning)",
+ "disclosure": "Farms B and C were inspected in an earlier exploratory check, but not used for tuning.",
+ "lead_time_definition": "Days from the first alert to event_end (the end of the logged fault window). Caught = first alert between the first prediction row and event_end.",
+ "tuning_farm_a": {
+  "alert": {
+   "faults_caught": 0,
+   "faults_total": 4,
+   "false_alarms": 6,
+   "normal_periods": 10
+  },
+  "alarm": {
+   "faults_caught": 0,
+   "faults_total": 4,
+   "false_alarms": 0,
+   "normal_periods": 10
+  }
+ },
+ "notes": [
+  "Farm B normal event 87 and fault 27 are the same turbine (7) with overlapping dates; both alarm at the same time.",
+  "Farm B alerts named the right part (main bearing) in 1 of 3 caught faults (event 53); 27 and 77 alerted on generator bearing sensors.",
+  "Farm C event 49 first alerted 3 days after event_end, so it counts as missed.",
+  "No alert came before event_start: CARE prediction rows start at most 0-3 days before it (handoff 0.3)."
+ ],
+ "alert": {
+  "faults_caught": 5,
+  "faults_total": 6,
+  "mean_lead_days_before_event_end": 30.3,
+  "caught_before_event_start": 0,
+  "false_alarms": 30,
+  "normal_periods": 40,
+  "unrelated_faults_alarmed": 20,
+  "unrelated_faults_total": 27,
+  "faults": [
+   {
+    "events": [
+     53
+    ],
+    "caught": true,
+    "lead_days_before_event_end": 34.44,
+    "before_event_start": false,
+    "component": "main bearing",
+    "farm": "B"
+   },
+   {
+    "events": [
+     27
+    ],
+    "caught": true,
+    "lead_days_before_event_end": 39.07,
+    "before_event_start": false,
+    "component": "generator bearing",
+    "farm": "B"
+   },
+   {
+    "events": [
+     77
+    ],
+    "caught": true,
+    "lead_days_before_event_end": 54.95,
+    "before_event_start": false,
+    "component": "generator bearing",
+    "farm": "B"
+   },
+   {
+    "events": [
+     12
+    ],
+    "caught": true,
+    "lead_days_before_event_end": 18.34,
+    "before_event_start": false,
+    "component": "oil system",
+    "farm": "C"
+   },
+   {
+    "events": [
+     39
+    ],
+    "caught": true,
+    "lead_days_before_event_end": 4.51,
+    "before_event_start": false,
+    "component": "oil system",
+    "farm": "C"
+   },
+   {
+    "events": [
+     49
+    ],
+    "caught": false,
+    "lead_days_before_event_end": null,
+    "before_event_start": null,
+    "component": null,
+    "farm": "C"
+   }
+  ]
+ },
+ "alarm": {
+  "faults_caught": 1,
+  "faults_total": 6,
+  "mean_lead_days_before_event_end": 34.8,
+  "caught_before_event_start": 0,
+  "false_alarms": 4,
+  "normal_periods": 40,
+  "unrelated_faults_alarmed": 2,
+  "unrelated_faults_total": 27,
+  "faults": [
+   {
+    "events": [
+     53
+    ],
+    "caught": false,
+    "lead_days_before_event_end": null,
+    "before_event_start": null,
+    "component": null,
+    "farm": "B"
+   },
+   {
+    "events": [
+     27
+    ],
+    "caught": true,
+    "lead_days_before_event_end": 34.78,
+    "before_event_start": false,
+    "component": "generator bearing",
+    "farm": "B"
+   },
+   {
+    "events": [
+     77
+    ],
+    "caught": false,
+    "lead_days_before_event_end": null,
+    "before_event_start": null,
+    "component": null,
+    "farm": "B"
+   },
+   {
+    "events": [
+     12
+    ],
+    "caught": false,
+    "lead_days_before_event_end": null,
+    "before_event_start": null,
+    "component": null,
+    "farm": "C"
+   },
+   {
+    "events": [
+     39
+    ],
+    "caught": false,
+    "lead_days_before_event_end": null,
+    "before_event_start": null,
+    "component": null,
+    "farm": "C"
+   },
+   {
+    "events": [
+     49
+    ],
+    "caught": false,
+    "lead_days_before_event_end": null,
+    "before_event_start": null,
+    "component": null,
+    "farm": "C"
+   }
+  ]
+ },
+ "headline": "Tuned on farm A, tested on farms B and C, which were not used for tuning: caught 5 of 6 real component faults, on average 30 days before the end of the logged fault window, with 30 false alarms on 40 normal periods (and 20 alarms on 27 unrelated faults)."
+}
