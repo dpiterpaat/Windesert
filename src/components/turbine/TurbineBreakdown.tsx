@@ -81,18 +81,8 @@ export function TurbineBreakdown({ turbine }: { turbine: Turbine }) {
       onKeyDown={onKeyDown}
       className="grid gap-4 lg:grid-cols-[minmax(300px,360px)_1fr] lg:grid-rows-[auto_1fr]"
     >
-      {/* Intro and view switch */}
-      <div className="enter-up flex flex-col gap-4 lg:col-start-1 lg:row-start-1 lg:pt-2">
-        <p className="font-mono text-[11px] tracking-[0.3em] text-primary uppercase">
-          Inside the nacelle
-        </p>
-        <h2 className="text-3xl font-semibold tracking-tight text-balance lg:text-[2.5rem] lg:leading-[1.05]">
-          Four parts turn wind into power.
-        </h2>
-        <p className="text-sm text-pretty text-muted-foreground">
-          Hover a part to isolate it, or take the nacelle apart to see how the drivetrain
-          fits together. The main bearing is where Windesert looks for early damage.
-        </p>
+      {/* View switch */}
+      <div className="enter-up flex flex-col gap-4 lg:col-start-1 lg:row-start-1">
         <ToggleGroup
           aria-label="Model view"
           value={[mode]}
