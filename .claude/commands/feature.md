@@ -7,6 +7,10 @@ Build this feature end to end: $ARGUMENTS
 
 Follow `CLAUDE.md`. You are the lead agent. Work in these steps and show a short result after each one.
 
+## 0. Branch
+
+- Follow `AGENTS.md`: if you are on `main`, pull it and create `<github-username>/<short-task>` first. Never commit to `main`.
+
 ## 1. Plan (you, no subagents yet)
 
 - Read `CLAUDE.md`, `src/App.tsx`, `src/integrations/supabase/types.ts`, and the existing `src/hooks/` and `src/pages/` to see what exists.
@@ -32,7 +36,7 @@ Each prompt must be self-contained: the agents do not see this conversation.
 ## 3. Integrate (you)
 
 - Read both reports. Fix contract mismatches (hook names, types) by asking the owning agent or making the smallest fix yourself.
-- Add the route(s) to `src/App.tsx` ABOVE the `"*"` catch-all, and add nav links in `src/components/layout/` if useful.
+- Add the route(s) inside `<Routes>` in `src/App.tsx` (above a `"*"` catch-all if one exists), and add nav links in `src/components/layout/` if useful.
 - If a migration was not pushed, tell the user to run `npx supabase db push` or paste the SQL into the Supabase SQL editor.
 
 ## 4. Review
@@ -47,3 +51,5 @@ Run `npm run build` (and `npm run lint`). It must pass. Then report to the user:
 - Files created or changed
 - Migration status and any manual steps
 - Known gaps
+
+Finally, as `AGENTS.md` says: commit, push your branch, open a PR into `main` with `gh pr create`, give the user the link, and do not merge it.

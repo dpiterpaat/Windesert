@@ -2,6 +2,8 @@
 
 Hackathon app built on a Lovable-style stack. Optimize for speed, but keep the build green.
 
+**Team git workflow (required):** read and follow @AGENTS.md. Never push to `main`; work on your own branch `<github-username>/<short-task>`, push it, and open a pull request. Only @dpiterpaat reviews and merges.
+
 ## Stack
 
 - Vite 8, React 19, TypeScript
@@ -39,9 +41,10 @@ npx supabase gen types typescript --linked > src/integrations/supabase/types.ts
 - Styling: use theme tokens (`bg-background`, `text-foreground`, `bg-primary`, `text-muted-foreground`, `border-border`, etc.). No hardcoded colors (no `#hex`, `rgb()`, `bg-blue-500`). Merge classes with `cn()`.
 - Icons: lucide-react only.
 - Data: always TanStack Query (`useQuery` / `useMutation`) wrapping the shared client from `@/integrations/supabase/client`. Never create a second client. Invalidate queries after mutations.
-- Forms: react-hook-form + zod schema + shadcn `Form` components.
+- Forms: react-hook-form + zod schema (`zodResolver`) with shadcn `Input`, `Label`, `Textarea`, `Select`. There is no shadcn `Form` component in this repo.
 - Feedback: toasts via `toast` from `sonner` (success and error on every mutation).
-- Routing: add new routes in `src/App.tsx` ABOVE the `"*"` catch-all route.
+- Routing: add new routes inside `<Routes>` in `src/App.tsx`. If a `"*"` catch-all route exists, put new routes above it.
+- Auth: there is no login in the app right now. Do not add auth unless the task asks for it.
 - Responsive: mobile first; check at 375px and 1280px.
 - Accessibility: labels on inputs, `alt` on images, buttons are `<Button>`, not clickable divs.
 - Database: every table gets `enable row level security` plus explicit policies in the same migration. Never edit a migration that is already pushed; add a new one.
