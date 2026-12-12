@@ -1,7 +1,7 @@
 {
   "_note": "Settings for the pipeline. Source: docs/HANDOFF.md (sections 0.13, R1, R2, 5). Tune on farm A only. Set frozen to true and commit BEFORE running farm B or C. Any change after that must be logged in results.",
-  "frozen": false,
-  "frozen_at": null,
+  "frozen": true,
+  "frozen_at": "2026-12-12T16:32:11+00:00",
   "dataset": {
     "_note": "The private Hugging Face dataset id is read from the env var below, never written in this public repo.",
     "repo_id_env": "WINDESERT_HF_DATASET",
@@ -429,5 +429,10 @@
     "dir": "src/data/generated",
     "downsample": "1h",
     "_note": "Small JSON only. CARE is CC BY-SA 4.0: derived JSON in this public repo is share-alike; add an attribution line on screen."
-  }
+  },
+  "tuning_log": [
+    "Rule kept exactly as decided in handoff 0.13; no thresholds, windows or features were changed after the farm A run.",
+    "Farm A tuning result (alert level): 0 of 4 failures caught, 6 false alerts on 10 normal periods. Reason: the CARE prediction rows for the farm A failures are mostly downtime (event 10: 0 running rows; 51+72: 46; 0: 288; 40: 2666).",
+    "Farms B and C were inspected in an earlier exploratory check (handoff 0.4), but not used for tuning."
+  ]
 }
